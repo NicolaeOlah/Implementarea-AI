@@ -103,6 +103,43 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
 footer nav{display:flex;flex-direction:column;gap:6px}
 #confidentialitate{padding:48px 0;font-size:.95rem;background:var(--cream)}
 #confidentialitate h2{font-size:1.4rem;margin-bottom:12px}
+
+/* Certificări și formare — stiluri scopate pentru secțiunea internă */
+#certificate{background:var(--cream);border-top:1px solid var(--line);padding:0}
+#certificate .cert-wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+#certificate .cert-hero{padding:72px 0 56px}
+#certificate .cert-eyebrow{font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-size:.82rem;margin-bottom:18px}
+#certificate .cert-hero h2{font-size:clamp(2.1rem,5vw,3.4rem);max-width:16ch}
+#certificate .cert-rule{width:72px;height:3px;background:var(--gold);margin:26px 0}
+#certificate .cert-lead{font-size:1.16rem;max-width:58ch}
+#certificate .cert-summary{display:flex;flex-wrap:wrap;gap:10px 28px;list-style:none;padding:0;margin:30px 0 0;color:var(--ink);font-weight:600}
+#certificate .cert-summary li::before{content:"✓";color:var(--gold);margin-right:8px}
+#certificate .cert-jump{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0}
+#certificate .cert-jump h3{font-size:1.25rem;margin-bottom:14px}
+#certificate .cert-jump ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+#certificate .cert-jump a{display:inline-block;padding:8px 13px;border:1.5px solid var(--line);border-radius:999px;background:var(--cream);color:var(--ink);text-decoration:none;font-size:.95rem;font-weight:600}
+#certificate .cert-jump a:hover{border-color:var(--teal);background:#EAF4EF}
+#certificate .cert-jump span{color:var(--muted);font-weight:400}
+#certificate .cert-group{padding:54px 0 8px}
+#certificate .cert-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-bottom:2px solid var(--gold);padding-bottom:14px;margin-bottom:8px}
+#certificate .cert-group-head h3{font-size:clamp(1.45rem,3vw,2rem)}
+#certificate .cert-group-head p{margin:0;color:var(--muted);white-space:nowrap}
+#certificate .cert-list{list-style:none;margin:0;padding:0}
+#certificate .cert-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+#certificate .cert-item h4{font-family:var(--serif);color:var(--ink);font-size:1.08rem;line-height:1.35;margin:0}
+#certificate .cert-meta{margin:5px 0 0;color:var(--muted);font-size:.95rem}
+#certificate .cert-sic{font:400 .85rem var(--sans);color:var(--muted)}
+#certificate .cert-verify{font-weight:700;text-decoration:none;white-space:nowrap}
+#certificate .cert-verify:hover{text-decoration:underline}
+#certificate .cert-no-link{color:var(--muted);font-size:.92rem;text-align:right;max-width:24ch}
+#certificate .cert-course{margin:64px 0 76px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:30px}
+#certificate .cert-course-label{font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-size:.8rem;margin-bottom:10px}
+#certificate .cert-course h3{font-size:clamp(1.45rem,3vw,2rem)}
+#certificate .cert-course p{max-width:64ch}
+#certificate .cert-btn{display:inline-block;font:600 1rem var(--sans);padding:13px 22px;border-radius:6px;border:2px solid var(--teal);background:var(--teal);color:#fff;text-decoration:none}
+#certificate .cert-btn:hover{background:var(--ink)}
+#certificate .cert-note{color:var(--muted);font-size:.94rem;max-width:68ch;padding-bottom:64px}
+@media(max-width:680px){#certificate .cert-item{grid-template-columns:1fr}#certificate .cert-verify,#certificate .cert-no-link{justify-self:start;text-align:left;max-width:none}#certificate .cert-group-head{align-items:flex-start;flex-direction:column;gap:4px}#certificate .cert-hero{padding-top:56px}#certificate .cert-course{padding:22px}}
 @media (max-width:900px){.stepgrid{grid-template-columns:repeat(2,1fr)}nav.main a:not(.btn){display:none}}
 @media (max-width:820px){
   .path{grid-template-columns:56px 1fr}
@@ -143,8 +180,8 @@ footer nav{display:flex;flex-direction:column;gap:6px}
     <p class="micro" style="margin-top:18px">Fără promisiuni exagerate. Pornim de la o sarcină reală, stabilim un obiectiv măsurabil și verificăm rezultatul.</p>
     <ul class="trust">
       <li>Peste 25 de cursuri de inteligență artificială absolvite</li>
-      <li>Formare cu IBM, Microsoft, Google, OpenAI și Anthropic</li>
-      <li>Lucru online, în română și engleză</li>
+      <li>Formare cu IBM, Microsoft, OpenAI, Anthropic, University of Cincinnati și Hugging Face</li>
+      <li>Ofer consultanță și implementarea serviciilor AI online pentru piața din România și pentru piața internațională</li>
     </ul>
   </div>
 </div>
@@ -294,9 +331,9 @@ footer nav{display:flex;flex-direction:column;gap:6px}
     </div>
     <ul>
       <li>Peste 25 de cursuri de inteligență artificială absolvite</li>
-      <li>Cursuri de la furnizori precum IBM, Microsoft, Google, OpenAI, Anthropic și University of Cincinnati</li>
+      <li>Cursuri de la furnizori precum IBM, Microsoft, OpenAI, Anthropic, University of Cincinnati și Hugging Face</li>
       <li>Formare suplimentară în Python și antreprenoriat</li>
-      <li>Consultanță online, în română și engleză</li>
+      <li>Consultanță online pentru piața din România și pentru piața internațională</li>
     </ul>
   </div>
 </section>
@@ -432,6 +469,310 @@ footer nav{display:flex;flex-direction:column;gap:6px}
     <p>Datele nu sunt vândute. Ele pot fi prelucrate de serviciile tehnice necesare găzduirii site-ului, trimiterii emailurilor și gestionării cererilor. Poți cere accesul la date, corectarea sau ștergerea lor și îți poți retrage consimțământul oricând, scriind la adresa de mai sus.</p>
   </div>
 </section>
+
+<section class="cert-section" id="certificate" aria-labelledby="certificate-title">
+<div class="cert-hero">
+    <div class="cert-wrap">
+      <p class="cert-eyebrow">Dovezi de formare</p>
+      <h2 id="certificate-title">Certificări și formare</h2>
+      <div class="cert-rule" aria-hidden="true"></div>
+      <p class="cert-lead">Formarea mea în inteligență artificială, agenți AI, Python și implementare practică în afaceri. Titlurile sunt redate în limba engleză, iar fiecare certificare are linkul ei de verificare.</p>
+      <ul class="cert-summary">
+        <li>28 de certificări</li>
+        <li>8 autorități de certificare</li>
+        <li>Linkuri de verificare individuale</li>
+      </ul>
+    </div>
+  </div>
+
+  <nav class="cert-jump" aria-labelledby="certificate-cuprins">
+    <div class="cert-wrap">
+      <h3 id="certificate-cuprins">Autorități de certificare</h3>
+      <ul>
+        <li><a href="#certificate-anthropic">Anthropic <span>(11)</span></a></li>
+        <li><a href="#certificate-microsoft">Microsoft <span>(6)</span></a></li>
+        <li><a href="#certificate-openai">OpenAI <span>(3)</span></a></li>
+        <li><a href="#certificate-ibm">IBM <span>(3)</span></a></li>
+        <li><a href="#certificate-ibm-skillsbuild">IBM SkillsBuild <span>(1)</span></a></li>
+        <li><a href="#certificate-project-management-institute">Project Management Institute <span>(1)</span></a></li>
+        <li><a href="#certificate-university-of-cincinnati">University of Cincinnati <span>(2)</span></a></li>
+        <li><a href="#certificate-hugging-face">Hugging Face <span>(1)</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="cert-wrap">
+      <section class="cert-group" id="certificate-anthropic" aria-labelledby="certificate-anthropic-title">
+        <div class="cert-group-head">
+          <h3 id="certificate-anthropic-title">Anthropic</h3>
+          <p>11 certificări</p>
+        </div>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: AI Fluency: Framework &amp; Foundations</h4>
+              <p class="cert-meta">Anthropic · august 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/f2205bacb583abfe7d673e187fe1c973" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Claude Academy: AI Fluency: Framework &amp; Foundations (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: Claude 101</h4>
+              <p class="cert-meta">Anthropic · august 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/1db8790759e183b87d365fc6579006e4" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Claude Academy: Claude 101 (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: AI Capabilities and Limitations</h4>
+              <p class="cert-meta">Anthropic · august 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/f482e5609eb2a74f9fe39d26a0067cee" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Claude Academy: AI Capabilities and Limitations (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: AI Fluency for Builders</h4>
+              <p class="cert-meta">Anthropic · august 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/85130a2048ab8f9740e128e30295a5c7" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Claude Academy: AI Fluency for Builders (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>AI Fluency for Small Businesses | Claude Academy</h4>
+              <p class="cert-meta">Anthropic · septembrie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/e355c1bef237183094c303f5ab40defa" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul AI Fluency for Small Businesses | Claude Academy (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: AI Fluency for Creative Work</h4>
+              <p class="cert-meta">Anthropic · septembrie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/2d0b731e73fa3e296436e0702bbe01bd" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Claude Academy: AI Fluency for Creative Work (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: AI Fluency for Nonprofits</h4>
+              <p class="cert-meta">Anthropic · septembrie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/0ae90a470df1a6314d91b359fcdb0a05" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Claude Academy: AI Fluency for Nonprofits (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: Deploying Claude Enterprise with Confidence: The five decisions that shape your rollout</h4>
+              <p class="cert-meta">Anthropic · septembrie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/404ea56acc3e3cf90a9c4cbb86da34ca" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Claude Academy: Deploying Claude Enterprise with Confidence: The five decisions that shape your rollout (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: AI Fluency for educators</h4>
+              <p class="cert-meta">Anthropic · septembrie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/1cdfeb956e7cb2126577b523e86da4c1" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Claude Academy: AI Fluency for educators (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: Teaching AI Fluency</h4>
+              <p class="cert-meta">Anthropic · septembrie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/56feee6b05756c677a38472fd8b2f680" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Claude Academy: Teaching AI Fluency (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: AI Fluency for students</h4>
+              <p class="cert-meta">Anthropic · septembrie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/f5b909566b98b1aabad27ddbd1fd30f7" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Claude Academy: AI Fluency for students (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+      <section class="cert-group" id="certificate-microsoft" aria-labelledby="certificate-microsoft-title">
+        <div class="cert-group-head">
+          <h3 id="certificate-microsoft-title">Microsoft</h3>
+          <p>6 certificări</p>
+        </div>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div>
+              <h4>AI Fluency</h4>
+              <p class="cert-meta">Microsoft · iulie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://learn.microsoft.com/api/achievements/share/en-us/NicolaeIoanOlah/FEBBSP5X?sharingId=74EA010776755DCC" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul AI Fluency (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Introduction to Building AI Agents</h4>
+              <p class="cert-meta">Microsoft · iulie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://learn.microsoft.com/api/achievements/share/en-us/NicolaeIoanOlah/D3NAXVEJ?sharingId=74EA010776755DCC" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Introduction to Building AI Agents (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Introduction to Cloud Infrastructure: Describe cloud concepts</h4>
+              <p class="cert-meta">Microsoft · iulie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://learn.microsoft.com/api/achievements/share/en-us/NicolaeIoanOlah/QL923W8E" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Introduction to Cloud Infrastructure: Describe cloud concepts (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Build an Early-Stage Startup</h4>
+              <p class="cert-meta">Microsoft · iulie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://learn.microsoft.com/api/achievements/share/en-us/NicolaeIoanOlah/NQBRAVYF" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Build an Early-Stage Startup (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Introduction To Cloud Infrastructure: Describe Azure Architecture And Services</h4>
+              <p class="cert-meta">Microsoft · iulie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://learn.microsoft.com/api/achievements/share/en-us/NicolaeIoanOlah/2TG2KAWV" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Introduction To Cloud Infrastructure: Describe Azure Architecture And Services (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Work smarter with AI</h4>
+              <p class="cert-meta">Microsoft · august 2026</p>
+            </div>
+            <a class="cert-verify" href="https://learn.microsoft.com/api/achievements/share/en-us/NicolaeIoanOlah/2T36SUUV" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Work smarter with AI (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+      <section class="cert-group" id="certificate-openai" aria-labelledby="certificate-openai-title">
+        <div class="cert-group-head">
+          <h3 id="certificate-openai-title">OpenAI</h3>
+          <p>3 certificări</p>
+        </div>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div>
+              <h4>AI Foundations</h4>
+              <p class="cert-meta">OpenAI · septembrie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://oaiacademy.credential.net/e876f0fb-cb8f-4d38-bfda-9e40c6ce529f" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul AI Foundations (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Applied AI Foundations</h4>
+              <p class="cert-meta">OpenAI · septembrie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://oaiacademy.credential.net/afd091c8-fff8-41a5-a2e0-a3280797b973" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Applied AI Foundations (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>AI Leadership</h4>
+              <p class="cert-meta">OpenAI · septembrie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://oaiacademy.credential.net/e4e71634-e9bf-42d4-ae4b-c7bf8df81877" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul AI Leadership (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+      <section class="cert-group" id="certificate-ibm" aria-labelledby="certificate-ibm-title">
+        <div class="cert-group-head">
+          <h3 id="certificate-ibm-title">IBM</h3>
+          <p>3 certificări</p>
+        </div>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div>
+              <h4>Exploring Quantum Computing</h4>
+              <p class="cert-meta">IBM · august 2026</p>
+            </div>
+            <span class="cert-no-link">Link de verificare necompletat pe LinkedIn</span>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Craft Precise Prompts for AI Models</h4>
+              <p class="cert-meta">IBM · septembrie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://www.credly.com/badges/ef45b37b-e29b-47b0-b5e8-19fc0cf3a092/linked_in_profile" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Craft Precise Prompts for AI Models (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Make Agentic AI Work for You</h4>
+              <p class="cert-meta">IBM · septembrie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://www.credly.com/badges/90211c2c-22d6-459f-bf98-7d21fc331a99/linked_in_profile" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Make Agentic AI Work for You (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+      <section class="cert-group" id="certificate-ibm-skillsbuild" aria-labelledby="certificate-ibm-skillsbuild-title">
+        <div class="cert-group-head">
+          <h3 id="certificate-ibm-skillsbuild-title">IBM SkillsBuild</h3>
+          <p>1 certificare</p>
+        </div>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div>
+              <h4>Enterprise Design Thinking Practitioner</h4>
+              <p class="cert-meta">IBM SkillsBuild · septembrie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://www.credly.com/badges/95a5d64e-c48c-4235-aa58-984185483553/public_url" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Enterprise Design Thinking Practitioner (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+      <section class="cert-group" id="certificate-project-management-institute" aria-labelledby="certificate-project-management-institute-title">
+        <div class="cert-group-head">
+          <h3 id="certificate-project-management-institute-title">Project Management Institute</h3>
+          <p>1 certificare</p>
+        </div>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div>
+              <h4>Generative AI Overview for Project Managers</h4>
+              <p class="cert-meta">Project Management Institute · septembrie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://www.credly.com/badges/ceeca6ee-1aa7-475b-92e9-2613e5e4ab6a/public_url" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Generative AI Overview for Project Managers (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+      <section class="cert-group" id="certificate-university-of-cincinnati" aria-labelledby="certificate-university-of-cincinnati-title">
+        <div class="cert-group-head">
+          <h3 id="certificate-university-of-cincinnati-title">University of Cincinnati</h3>
+          <p>2 certificări</p>
+        </div>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div>
+              <h4>Foundations of Pyton <span class="cert-sic">[titlu redat exact, ca pe LinkedIn]</span></h4>
+              <p class="cert-meta">University of Cincinnati · octombrie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://www.credly.com/badges/6a8a92a5-2081-4d42-8f4f-529d16b34bb3/linked_in_profile" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Foundations of Pyton (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Foundations of Python 2: Working with Data</h4>
+              <p class="cert-meta">University of Cincinnati · noiembrie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://www.credly.com/badges/c689026b-2bbb-4aef-b6e9-b9e66e216f90/linked_in_profile" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul Foundations of Python 2: Working with Data (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+      <section class="cert-group" id="certificate-hugging-face" aria-labelledby="certificate-hugging-face-title">
+        <div class="cert-group-head">
+          <h3 id="certificate-hugging-face-title">Hugging Face</h3>
+          <p>1 certificare</p>
+        </div>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div>
+              <h4>AI Agents Fundamentals</h4>
+              <p class="cert-meta">Hugging Face · noiembrie 2026</p>
+            </div>
+            <a class="cert-verify" href="https://huggingface.co/datasets/agents-course/certificates/resolve/main/certificates/NicolaeOlah/2026-11-21.png" target="_blank" rel="noopener noreferrer" aria-label="Verifică certificatul AI Agents Fundamentals (se deschide într-o filă nouă)">Verifică certificatul <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+
+    <section class="cert-course" aria-labelledby="certificate-curs-google">
+      <p class="cert-course-label">Curs parcurs · fără certificat</p>
+      <h3 id="certificate-curs-google">Google Python Class</h3>
+      <p style="margin-top:14px">Am parcurs cursul de Python oferit de Google. Îl trec separat, ca formare parcursă, nu ca certificare: în forma sa publică de studiu individual, cursul nu emite un certificat formal.</p>
+      <p><a class="cert-btn" href="https://developers.google.com/edu/python/introduction" target="_blank" rel="noopener noreferrer">Vezi cursul Google Python Class <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <p class="cert-note">Lista a fost verificată pe profilul LinkedIn în decembrie 2026. Datele afișate sunt luna și anul trecute pe profil pentru fiecare certificare. Profilul complet este disponibil la <a href="https://www.linkedin.com/in/nicolaeolah/" target="_blank" rel="noopener noreferrer">linkedin.com/in/nicolaeolah</a>.</p>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -440,6 +781,7 @@ footer nav{display:flex;flex-direction:column;gap:6px}
     <div><a href="mailto:olahnicu@gmail.com">olahnicu@gmail.com</a><br><a href="tel:+40756500777">+40 756 500 777</a></div>
     <nav aria-label="Linkuri subsol">
       <a href="#despre">Despre mine</a>
+      <a href="#certificate">Certificări și formare</a>
       <a href="#intrebari">Întrebări frecvente</a>
       <a href="#confidentialitate">Politica de confidențialitate</a>
       <a href="#contact">Contact</a>
