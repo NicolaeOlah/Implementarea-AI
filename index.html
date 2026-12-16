@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Consultanță AI pentru freelanceri și companii | Nicu Olah</title>
-<meta name="description" content="Primește gratuit un ghid PDF cu bazele AI sau automatizează sarcinile repetitive din munca ta. Consultanță practică, în română, pentru liber profesioniști și companii.">
+<title>Implementare și operare de fluxuri AI | Nicu Olah</title>
+<meta name="description" content="Implementez și operez fluxuri AI pentru profesioniști independenți și firme din domenii neconexe AI, pornind de la munca reală, cu teorie aplicată pas cu pas și control uman.">
 <style>
 :root{
   --teal:#134D4A; --ink:#0F3B38; --gold:#B98E45; --cream:#F7F6F2; --paper:#FFFFFF;
@@ -150,6 +150,110 @@ footer nav{display:flex;flex-direction:column;gap:6px}
 }
 @media (max-width:520px){.stepgrid{grid-template-columns:1fr}.panel{padding:20px}.hero{padding-top:38px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* Șablon mai atrăgător — strat vizual premium, fără schimbarea conținutului sau funcționalității */
+:root{
+  --teal:#0E4F4A; --ink:#082F2C; --gold:#C79A4B; --gold-2:#E5C27A;
+  --cream:#F6F3EC; --paper:#FFFFFF; --line:#E2DCCB; --text:#294743; --muted:#617671;
+  --shadow:0 24px 60px rgba(8,47,44,.14); --shadow-soft:0 14px 38px rgba(8,47,44,.10);
+}
+body{background:linear-gradient(180deg,#F8F5EE 0%,#F3EFE5 100%)}
+.wrap{max-width:1120px;padding:0 24px}
+header.top{position:sticky;top:0;z-index:50;padding:14px 0;background:rgba(248,245,238,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(14,79,74,.10)}
+.brand{font-size:1.22rem;letter-spacing:.01em}
+.brand small{color:var(--gold);letter-spacing:.22em}
+nav.main a{font-weight:600}
+nav.main a:not(.btn){position:relative;padding:8px 0}
+nav.main a:not(.btn)::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:2px;background:var(--gold);transition:right .25s ease}
+nav.main a:not(.btn):hover::after{right:0}
+.btn{border-radius:999px;padding:15px 26px;border-width:1.5px;box-shadow:0 10px 24px rgba(14,79,74,.14);transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(14,79,74,.18)}
+.btn-main{background:linear-gradient(135deg,#0E4F4A,#17766D);color:#fff}
+.btn-line{background:rgba(255,255,255,.72)}
+.hero{position:relative;overflow:hidden;margin:28px auto 0;max-width:1120px;border-radius:36px;padding:88px 0 76px;color:#EDF6F2;background:linear-gradient(135deg,#082F2C 0%,#0E4F4A 62%,#145A53 100%);box-shadow:var(--shadow)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(90deg,transparent,black 35%,black);pointer-events:none}
+.hero::after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.16);border-radius:50%;right:-150px;top:-170px;box-shadow:0 0 0 54px rgba(255,255,255,.025),0 0 0 112px rgba(255,255,255,.018);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold-2);background:rgba(255,255,255,.08);border:1px solid rgba(229,194,122,.35);border-radius:999px;padding:8px 14px}
+.hero .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 0 5px rgba(229,194,122,.16)}
+.hero h1{color:#fff;font-size:clamp(2.7rem,6.2vw,4.9rem);max-width:13.5ch;letter-spacing:-.025em}
+.hero .rule{width:92px;height:4px;border-radius:999px;background:var(--gold);margin:32px 0}
+.hero .lead{color:#DDECE7;font-size:1.28rem;max-width:52ch}
+.hero .micro{color:#BFD5CF}
+.hero .btn-main{background:#FFFFFF;border-color:#FFFFFF;color:#0B3D39}
+.hero .btn-line{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.42);color:#fff;box-shadow:none}
+.hero .btn-line:hover{background:rgba(255,255,255,.16);color:#fff}
+.trust{gap:12px;margin-top:38px}
+.trust li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:10px 16px;color:#F2F7F4;font-size:.94rem}
+.trust li::before{color:var(--gold-2)}
+section{padding:88px 0}
+.paths,.examples,.offer,.contact{background:transparent;border:0}
+.intro{max-width:68ch}
+h2{letter-spacing:-.018em}
+.path{margin-top:22px;padding:34px;border:1px solid rgba(14,79,74,.12);border-radius:28px;background:rgba(255,255,255,.92);box-shadow:var(--shadow-soft);transition:transform .25s ease,box-shadow .25s ease}
+.path:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.path:first-of-type{border-top:1px solid rgba(14,79,74,.12)}
+.ico{width:80px;height:80px;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(8,47,44,.08)}
+.i1{background:linear-gradient(145deg,#DDF2E2,#B6DDC0)}
+.i2{background:linear-gradient(145deg,#F8E4BC,#EBC98E)}
+.i3{background:linear-gradient(145deg,#DDEBFA,#B5D4F1)}
+.who{color:var(--gold);letter-spacing:.14em}
+.path h3{font-size:1.55rem;margin-top:6px}
+.card{border-radius:26px;padding:34px;border-color:rgba(14,79,74,.12);background:rgba(255,255,255,.92);box-shadow:var(--shadow-soft)}
+.examples .card{position:relative;overflow:hidden}
+.examples .card::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--teal)}
+.steps{margin:0 auto;max-width:1120px;border-radius:36px;background:linear-gradient(135deg,#082F2C,#0E4F4A);box-shadow:var(--shadow)}
+.stepgrid{gap:18px}
+.stepgrid li{border:1px solid rgba(255,255,255,.14);border-top:3px solid var(--gold);border-radius:22px;padding:24px;background:rgba(255,255,255,.06)}
+.stepgrid b{color:var(--gold-2)}
+.offergrid{gap:22px}
+.offer .card{transition:transform .25s ease,box-shadow .25s ease}
+.offer .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.offer .num{display:inline-block;background:#F4E8CF;border-radius:999px;padding:6px 12px;margin-bottom:14px}
+.about ul{border-radius:26px;padding:30px;box-shadow:var(--shadow-soft);border-color:rgba(14,79,74,.12)}
+.panel{max-width:820px;border-radius:30px;padding:38px;background:rgba(255,255,255,.95);box-shadow:var(--shadow);border-color:rgba(14,79,74,.12)}
+.opt{border-radius:16px;padding:16px 18px;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.opt:hover{transform:translateY(-1px);border-color:rgba(14,79,74,.38)}
+.opt:has(input:checked){border-color:var(--teal);background:#EAF4EF;box-shadow:0 10px 24px rgba(14,79,74,.08)}
+label.f input,label.f textarea,label.f select{border-radius:14px;padding:14px 15px}
+details{margin-bottom:14px;padding:20px 24px;border:1px solid rgba(14,79,74,.12);border-radius:20px;background:rgba(255,255,255,.92);box-shadow:0 10px 28px rgba(8,47,44,.06)}
+details:last-of-type{border-bottom:1px solid rgba(14,79,74,.12)}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--gold);font-family:var(--sans);font-size:1.35rem;line-height:1}
+details[open] summary::after{content:"–"}
+#confidentialitate{background:rgba(255,255,255,.55);border-radius:28px;margin:0 auto 72px;max-width:1120px}
+#certificate{background:transparent;border-top:0}
+#certificate .cert-wrap{max-width:1120px}
+#certificate .cert-hero{margin-top:28px;border-radius:36px;padding:76px 54px;color:#EDF6F2;background:linear-gradient(135deg,#082F2C,#0E4F4A);box-shadow:var(--shadow)}
+#certificate .cert-hero h2{color:#fff}
+#certificate .cert-lead{color:#DDECE7}
+#certificate .cert-summary li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:10px 16px;color:#F2F7F4}
+#certificate .cert-jump{margin-top:28px;border:1px solid rgba(14,79,74,.12);border-radius:26px;padding:30px;box-shadow:var(--shadow-soft)}
+#certificate .cert-item{margin-bottom:14px;padding:24px;border:1px solid rgba(14,79,74,.10);border-radius:20px;background:rgba(255,255,255,.92);box-shadow:0 10px 28px rgba(8,47,44,.05)}
+#certificate .cert-course{border-radius:26px;box-shadow:var(--shadow-soft)}
+#certificate .cert-btn{border-radius:999px}
+footer{border-radius:36px 36px 0 0;margin-top:40px}
+@media(max-width:900px){.hero,.steps{margin-left:16px;margin-right:16px}}
+@media(max-width:820px){
+  .hero{padding:62px 0 56px;border-radius:28px}
+  .path{padding:26px;border-radius:24px}
+  .ico{width:62px;height:62px;border-radius:19px}
+  section{padding:64px 0}
+  #certificate .cert-hero{padding:56px 26px;border-radius:28px}
+}
+@media(max-width:520px){
+  .wrap{padding:0 18px}
+  .hero{margin:16px 12px 0;padding:50px 0 44px}
+  .hero h1{font-size:2.55rem}
+  .hero .lead{font-size:1.12rem}
+  .hero .actions .btn{width:100%;text-align:center}
+  .trust li{border-radius:18px}
+  .panel{padding:24px 20px;border-radius:24px}
+  .card{padding:26px}
+  details{padding:18px 20px}
+}
+
 </style>
 </head>
 <body>
@@ -169,12 +273,12 @@ footer nav{display:flex;flex-direction:column;gap:6px}
 <main>
 <div class="hero">
   <div class="wrap">
-    <p class="eyebrow">Consultanță AI practică, în română</p>
-    <h1>Automatizează sarcinile repetitive. Păstrează controlul asupra muncii tale.</h1>
+    <p class="eyebrow">Implementare și operare de fluxuri AI</p>
+    <h1>De la sarcini repetitive la fluxuri AI sub controlul tău.</h1>
     <div class="rule"></div>
-    <p class="lead">Te ajut să folosești inteligența artificială în mod profesionist: de la primele noțiuni, printr-un ghid de bază gratuit în PDF, până la automatizarea unui flux de lucru concret pentru activitatea ta sau pentru compania ta.</p>
+    <p class="lead">Implementez și operez fluxuri AI pentru profesioniști și firme din domenii neconexe AI, pornind de la munca ta reală, cu teorie aplicată pas cu pas și control uman.</p>
     <div class="actions">
-      <a class="btn btn-main" href="#drumuri">Alege de unde începi</a>
+      <a class="btn btn-main" href="#drumuri">Vezi pentru cine implementez AI</a>
       <a class="btn btn-line" href="#cum-lucram">Vezi cum lucrăm</a>
     </div>
     <p class="micro" style="margin-top:18px">Fără promisiuni exagerate. Pornim de la o sarcină reală, stabilim un obiectiv măsurabil și verificăm rezultatul.</p>
@@ -189,31 +293,17 @@ footer nav{display:flex;flex-direction:column;gap:6px}
 <section class="paths" id="drumuri">
   <div class="wrap">
     <div class="intro">
-      <h2>De unde vrei să începi?</h2>
-      <p style="margin-top:14px">Nu ai nevoie de același ajutor dacă abia descoperi AI, dacă lucrezi pe cont propriu sau dacă vrei să schimbi modul de lucru al unei echipe. Alege situația care te descrie cel mai bine.</p>
+      <h2>Pentru cine implementez AI</h2>
+      <p style="margin-top:14px">Serviciile noastre de consultanță și implementare AI nu se opresc la teorie. Îți recomandăm și te ghidăm să asimilezi, pas cu pas, partea teoretică necesară specific muncii tale, aplicată direct în activitatea ta, astfel încât la final să poți folosi soluția independent, cu încredere.</p>
+      <p style="margin-top:14px">Dacă ești profesionist independent într-un domeniu care nu are legătură cu AI sau conduci o echipă și nu știi de unde să începi cu implementarea, pornim de la sarcinile tale reale, identificăm unde și cum poate fi folosit AI și construim soluția potrivită pentru munca ta.</p>
     </div>
 
-    <article class="path">
-      <div class="ico i1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></div>
-      <div>
-        <p class="who">Persoane fizice · Începători</p>
-        <h3>Vreau să învăț bazele AI</h3>
-        <p>Un document PDF gratuit, în română, cu noțiunile de bază și exemple simple din viața de zi cu zi. Îl parcurgi în ritmul tău, fără program fix.</p>
-        <ul>
-          <li>înțelegi ce poate și ce nu poate face AI;</li>
-          <li>înveți să formulezi cereri clare și utile;</li>
-          <li>exersezi pe sarcini reale, nu doar pe teorie.</li>
-        </ul>
-        <p class="micro">Ai nevoie doar de prenume și adresă de email. Newsletterul periodic este opțional.</p>
-      </div>
-      <a class="btn btn-line" href="#contact" data-pick="incepator">Trimite-mi ghidul PDF gratuit</a>
-    </article>
 
     <article class="path">
       <div class="ico i2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 13h17"/></svg></div>
       <div>
-        <p class="who">Liberi profesioniști</p>
-        <h3>Lucrez pe cont propriu</h3>
+        <p class="who">Profesioniști independenți</p>
+        <h3>Îmi cunosc profesia. Vreau AI în munca mea.</h3>
         <p>Identificăm sarcinile repetitive care îți consumă timpul și construim o soluție practică, potrivită activității tale: răspunsuri către clienți, oferte, documente, conținut, cercetare sau organizarea informațiilor.</p>
         <ul>
           <li>o hartă clară a sarcinilor care merită automatizate;</li>
@@ -240,101 +330,21 @@ footer nav{display:flex;flex-direction:column;gap:6px}
       </div>
       <a class="btn btn-line" href="#contact" data-pick="companie">Discută un pilot pentru echipa ta</a>
     </article>
-  </div>
-</section>
-
-<section class="examples" id="exemple">
-  <div class="wrap">
-    <div class="intro">
-      <h2>Ce poate fi automatizat, concret?</h2>
-      <p style="margin-top:14px">Exemplele de mai jos sunt puncte de pornire, nu rezultate promise. Soluția potrivită depinde de activitatea, volumul de muncă și datele tale.</p>
-    </div>
-    <div class="two">
-      <article class="card">
-        <h3>Pentru liber profesioniști</h3>
+    <article class="path">
+      <div class="ico i1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></div>
+      <div>
+        <p class="who">Ghid gratuit de orientare · PDF</p>
+        <h3>Unde poate intra AI în munca ta?</h3>
+        <p>Un ghid practic pentru profesioniști independenți și echipe care vor să identifice sarcinile repetitive, fluxurile potrivite pentru AI și punctele unde controlul uman rămâne obligatoriu.</p>
         <ul>
-          <li>pregătirea ofertelor și a răspunsurilor repetitive către clienți;</li>
-          <li>transformarea notițelor în documente, planuri sau liste de acțiuni;</li>
-          <li>cercetare și rezumarea informațiilor din mai multe surse;</li>
-          <li>adaptarea aceluiași conținut pentru email, site și rețele sociale;</li>
-          <li>organizarea cererilor primite și pregătirea răspunsurilor pentru aprobare.</li>
+          <li>o listă de verificare a sarcinilor care merită automatizate;</li>
+          <li>exemple concrete de fluxuri AI în munca reală;</li>
+          <li>criterii simple pentru pregătirea unui pilot măsurabil.</li>
         </ul>
-      </article>
-      <article class="card">
-        <h3>Pentru companii</h3>
-        <ul>
-          <li>trierea și rezumarea cererilor primite de la clienți;</li>
-          <li>pregătirea rapoartelor recurente din date existente;</li>
-          <li>extragerea informațiilor din documente și formulare;</li>
-          <li>sprijin pentru onboarding și răspunsuri interne frecvente;</li>
-          <li>pregătirea documentelor standard, cu verificare și aprobare umană.</li>
-        </ul>
-      </article>
-    </div>
-    <p style="margin-top:28px;max-width:66ch">Dacă sarcina ta nu apare aici, descrie-o în formular. Îți spun sincer dacă merită automatizată sau dacă o soluție mai simplă este suficientă.</p>
-  </div>
-</section>
-
-<section class="steps" id="cum-lucram">
-  <div class="wrap">
-    <h2>De la idee la flux de lucru funcțional</h2>
-    <div class="rule"></div>
-    <ol class="stepgrid">
-      <li><b>1</b><h3>Îmi spui ce faci</h3><p>Completezi formularul potrivit situației tale. Cu cât descrii mai concret sarcina repetitivă, cu atât discuția noastră va fi mai utilă.</p></li>
-      <li><b>2</b><h3>Ne cunoaștem și clarificăm</h3><p>Te contactez personal pentru o discuție scurtă și gratuită. Îmi spui ce vrei să obții, iar eu îți spun dacă te pot ajuta și care ar fi pasul următor. Prețul consultanței îl stabilim direct, în funcție de obiectiv și de complexitate.</p></li>
-      <li><b>3</b><h3>Alegem soluția</h3><p>Comparăm opțiunile după utilitate, cost, siguranță și ușurință de folosire. Nu alegem un instrument doar pentru că este nou.</p></li>
-      <li><b>4</b><h3>Implementăm și testăm</h3><p>Configurăm soluția, o testăm pe exemple reale și stabilim unde este necesară verificarea umană.</p></li>
-      <li><b>5</b><h3>Înveți să o folosești singur</h3><p>Primești explicații și pași clari de lucru, astfel încât soluția să nu depindă permanent de mine.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="offer" id="oferta">
-  <div class="wrap">
-    <div class="intro">
-      <h2>Începi mic. Extinzi numai dacă funcționează.</h2>
-    </div>
-    <div class="offergrid">
-      <article class="card">
-        <p class="num">1 · Gratuit</p>
-        <h3>Ghid de bază gratuit, în PDF</h3>
-        <p>Pentru cei care vor să înțeleagă AI și să îl folosească mai bine în viața de zi cu zi și în muncă. Primești un singur document PDF, pe care îl parcurgi în ritmul tău. Dacă te abonezi separat la newsletter, primești periodic informații și exemple suplimentare.</p>
-      </article>
-      <article class="card">
-        <p class="num">2 · Gratuit</p>
-        <h3>Discuție inițială gratuită</h3>
-        <p>Pentru liber profesioniști și companii interesate de consultanță și implementare. Este o discuție scurtă, inițiată de mine, în care ne cunoaștem și clarificăm ce îți dorești. Dacă are sens să continuăm, stabilim direct prețul consultanței, în funcție de obiectiv și de complexitate.</p>
-      </article>
-      <article class="card">
-        <p class="num">3 · Pilot</p>
-        <h3>Implementare pilot</h3>
-        <p>Automatizăm un singur flux de lucru, cu livrabile, termen și criteriu de succes stabilite înainte de începere.</p>
-      </article>
-      <article class="card">
-        <p class="num">4 · Autonomie</p>
-        <h3>Instruire și suport</h3>
-        <p>Te ajut pe tine sau echipa ta să folosiți soluția corect și, dacă pilotul funcționează, să o extindeți la alte procese.</p>
-      </article>
-    </div>
-    <p class="micro" style="margin-top:24px">Prețul consultanței și al implementării se stabilește direct cu tine, în funcție de ce se dorește, înainte de începerea lucrului. Nu plătești pentru o promisiune vagă de „transformare AI”.</p>
-  </div>
-</section>
-
-<section class="about" id="despre">
-  <div class="wrap cols">
-    <div>
-      <h2>Salut, sunt Nicu Olah.</h2>
-      <div class="rule"></div>
-      <!-- Adaugă aici o fotografie reală, dacă vrei. Nu folosi testimoniale fără permisiunea persoanelor citate. -->
-      <p>Lucrez cu oameni care nu sunt neapărat tehnici, dar vor rezultate practice. Explic simplu, construiesc soluția potrivită contextului tău și îți las un mod de lucru pe care îl poți folosi singur.</p>
-      <p>Cred că AI ajută cu adevărat atunci când este folosit cu un obiectiv clar, cu context suficient și cu grijă pentru date. De aceea nu încep cu instrumentul, ci cu sarcina pe care vrei să o rezolvi.</p>
-    </div>
-    <ul>
-      <li>Peste 25 de cursuri de inteligență artificială absolvite</li>
-      <li>Cursuri de la furnizori precum IBM, Microsoft, OpenAI, Anthropic, University of Cincinnati și Hugging Face</li>
-      <li>Formare suplimentară în Python și antreprenoriat</li>
-      <li>Consultanță online pentru piața din România și pentru piața internațională</li>
-    </ul>
+        <p class="micro">Îl primești prin email. Newsletterul periodic este opțional.</p>
+      </div>
+      <a class="btn btn-line" href="#contact" data-pick="ghid">Trimite-mi ghidul de orientare</a>
+    </article>
   </div>
 </section>
 
@@ -347,26 +357,24 @@ footer nav{display:flex;flex-direction:column;gap:6px}
     <form class="panel" id="form" novalidate>
       <fieldset>
         <legend>Ce te descrie cel mai bine?</legend>
-        <label class="opt"><input type="radio" name="segment" value="incepator"><span>Vreau să învăț bazele AI<small>Ghidul de bază gratuit, în PDF</small></span></label>
-        <label class="opt"><input type="radio" name="segment" value="freelancer"><span>Lucrez pe cont propriu și vreau să automatizez o parte din muncă<small>Liber profesionist</small></span></label>
-        <label class="opt"><input type="radio" name="segment" value="companie"><span>Conduc sau lucrez într-o companie care vrea să automatizeze un proces<small>Companie</small></span></label>
+        <label class="opt"><input type="radio" name="segment" value="freelancer"><span>Sunt profesionist independent și vreau AI în munca mea<small>Profesionist independent</small></span></label>
+        <label class="opt"><input type="radio" name="segment" value="companie"><span>Conduc o echipă sau o firmă și vreau să automatizăm un proces<small>Echipă / firmă</small></span></label>
+        <label class="opt"><input type="radio" name="segment" value="ghid"><span>Vreau mai întâi ghidul gratuit de orientare<small>Unde poate intra AI în munca ta? · PDF</small></span></label>
       </fieldset>
 
       <label class="f"><span id="name-label">Prenume</span><input type="text" name="nume" autocomplete="name"></label>
       <label class="f"><span id="email-label">Adresă de email</span><input type="email" name="email" autocomplete="email"></label>
 
-      <div class="branch" data-branch="incepator">
-        <label class="f">Pentru ce vrei să folosești AI? <span class="help">Opțional</span>
+      <div class="branch" data-branch="ghid">
+        <label class="f">În ce context lucrezi? <span class="help">Opțional</span>
           <select name="utilizare_ai">
             <option value="">Alege, dacă vrei</option>
-            <option value="munca">Muncă</option>
-            <option value="afacere-proprie">Afacere proprie</option>
-            <option value="studii">Studii</option>
-            <option value="viata-de-zi-cu-zi">Viață de zi cu zi</option>
+            <option value="profesionist-independent">Profesionist independent</option>
+            <option value="echipa-firma">Echipă / firmă</option>
             <option value="inca-nu-stiu">Încă nu știu</option>
           </select>
         </label>
-        <label class="check"><input type="checkbox" name="consimtamant_newsletter"><span>Vreau să primesc periodic newsletterul cu informații și exemple practice despre folosirea AI. Mă pot dezabona oricând.</span></label>
+        <label class="check"><input type="checkbox" name="consimtamant_newsletter"><span>Vreau să primesc periodic exemple practice de fluxuri AI în munca reală. Mă pot dezabona oricând.</span></label>
         <p class="micro">Primești PDF-ul indiferent dacă te abonezi la newsletter. Fără număr de telefon.</p>
       </div>
 
@@ -446,27 +454,118 @@ footer nav{display:flex;flex-direction:column;gap:6px}
   </div>
 </section>
 
+<section class="examples" id="exemple">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Ce poate fi automatizat, concret?</h2>
+      <p style="margin-top:14px">Exemplele de mai jos sunt puncte de pornire, nu rezultate promise. Soluția potrivită depinde de activitatea, volumul de muncă și datele tale.</p>
+    </div>
+    <div class="two">
+      <article class="card">
+        <h3>Pentru profesioniști independenți</h3>
+        <ul>
+          <li>pregătirea ofertelor și a răspunsurilor repetitive către clienți;</li>
+          <li>transformarea notițelor în documente, planuri sau liste de acțiuni;</li>
+          <li>cercetare și rezumarea informațiilor din mai multe surse;</li>
+          <li>adaptarea aceluiași conținut pentru email, site și rețele sociale;</li>
+          <li>organizarea cererilor primite și pregătirea răspunsurilor pentru aprobare.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Pentru companii</h3>
+        <ul>
+          <li>trierea și rezumarea cererilor primite de la clienți;</li>
+          <li>pregătirea rapoartelor recurente din date existente;</li>
+          <li>extragerea informațiilor din documente și formulare;</li>
+          <li>sprijin pentru onboarding și răspunsuri interne frecvente;</li>
+          <li>pregătirea documentelor standard, cu verificare și aprobare umană.</li>
+        </ul>
+      </article>
+    </div>
+    <p style="margin-top:28px;max-width:66ch">Dacă sarcina ta nu apare aici, descrie-o în formular. Îți spun sincer dacă merită automatizată sau dacă o soluție mai simplă este suficientă.</p>
+  </div>
+</section>
+
+<section class="steps" id="cum-lucram">
+  <div class="wrap">
+    <h2>De la idee la flux de lucru funcțional</h2>
+    <div class="rule"></div>
+    <ol class="stepgrid">
+      <li><b>1</b><h3>Descrii munca ta</h3><p>Completezi formularul cu sarcina repetitivă, volumul ei și rezultatul dorit. Discuția pornește de la munca ta reală.</p></li>
+      <li><b>2</b><h3>Clarificăm împreună</h3><p>Te contactez personal pentru o discuție scurtă și gratuită. Stabilim dacă are sens, pasul următor și prețul.</p></li>
+      <li><b>3</b><h3>Alegem soluția</h3><p>Comparăm opțiunile după utilitate, cost, siguranță și ușurință. Nu alegem un instrument doar pentru că este nou.</p></li>
+      <li><b>4</b><h3>Implementăm și testăm</h3><p>Configurăm fluxul, îl testăm pe exemple reale și stabilim unde verificarea și aprobarea umană sunt obligatorii.</p></li>
+      <li><b>5</b><h3>Operăm și devii autonom</h3><p>Asimilezi teoria necesară specific muncii tale, aplicată pas cu pas. Supraveghem, măsurăm și îmbunătățim fluxul.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="offer" id="oferta">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Începi mic. Extinzi numai dacă funcționează.</h2>
+    </div>
+    <div class="offergrid">
+      <article class="card">
+        <p class="num">1 · Gratuit</p>
+        <h3>Discuție inițială gratuită</h3>
+        <p>Pentru profesioniști independenți și companii interesate de consultanță și implementare. Este o discuție scurtă, inițiată de mine, în care ne cunoaștem și clarificăm ce îți dorești. Dacă are sens să continuăm, stabilim direct prețul consultanței, în funcție de obiectiv și de complexitate.</p>
+      </article>
+      <article class="card">
+        <p class="num">2 · Pilot</p>
+        <h3>Pilot pe un flux real</h3>
+        <p>Alegem o singură sarcină sau un singur proces, cu livrabile, termen și criteriu de succes stabilite înainte de începere.</p>
+      </article>
+      <article class="card">
+        <p class="num">3 · Implementare</p>
+        <h3>Implementare și teorie aplicată</h3>
+        <p>Construim și testăm fluxul pe exemple reale. Asimilezi pas cu pas teoria necesară specific muncii tale, aplicată direct în activitatea ta.</p>
+      </article>
+      <article class="card">
+        <p class="num">4 · Operare</p>
+        <h3>Operare și autonomie</h3>
+        <p>Supraveghem fluxul, semnalăm excepțiile, măsurăm rezultatul și îl îmbunătățim. Devii autonom treptat, fără să fii abandonat după livrare.</p>
+      </article>
+    </div>
+    <p class="micro" style="margin-top:24px">Prețul consultanței și al implementării se stabilește direct cu tine, în funcție de ce se dorește, înainte de începerea lucrului. Nu plătești pentru o promisiune vagă de „transformare AI”.</p>
+  </div>
+</section>
+
+<section class="about" id="despre">
+  <div class="wrap cols">
+    <div>
+      <h2>Numele meu este Nicu Olah.</h2>
+      <div class="rule"></div>
+      <!-- Adaugă aici o fotografie reală, dacă vrei. Nu folosi testimoniale fără permisiunea persoanelor citate. -->
+      <p>Am peste 15 ani de experiență în optimizarea web pentru motoarele de căutare și de peste 3 ani folosesc continuu inteligența artificială, cu rezultate concrete, în proiecte personale și în proiecte pentru alte companii.</p>
+      <p>Lucrez cu profesioniști independenți și echipe care își cunosc domeniul, dar vor să aducă AI în munca lor reală. Construiesc soluția potrivită contextului tău și te ghidez să asimilezi teoria necesară specific muncii tale, aplicată pas cu pas.</p>
+      <p>Cred că AI ajută cu adevărat atunci când este folosit cu un obiectiv clar, cu context suficient și cu grijă pentru date. De aceea nu încep cu instrumentul, ci cu sarcina pe care vrei să o rezolvi.</p>
+      <p style="margin-top:24px"><a class="btn btn-line" href="#certificate">Certificări și formare profesională <span aria-hidden="true">→</span></a></p>
+      <p class="micro" style="margin-top:12px">Formarea mea profesională, cu linkuri individuale de verificare pentru fiecare certificare.</p>
+    </div>
+    <ul>
+      <li>Peste 15 ani de experiență în optimizare web pentru motoarele de căutare</li>
+      <li>Peste 3 ani de utilizare continuă a AI în proiecte personale și pentru companii</li>
+      <li>Peste 25 de cursuri de inteligență artificială absolvite</li>
+      <li>Cursuri de la furnizori precum IBM, Microsoft, OpenAI, Anthropic, University of Cincinnati și Hugging Face</li>
+      <li>Formare suplimentară în Python și antreprenoriat</li>
+      <li>Consultanță online pentru piața din România și pentru piața internațională</li>
+    </ul>
+  </div>
+</section>
+
 <section id="intrebari">
   <div class="wrap">
     <h2>Întrebări frecvente</h2>
     <div class="rule"></div>
-    <details><summary>Nu știu nimic despre AI. Pot începe?</summary><p>Da. Ghidul de bază pornește de la zero și folosește exemple simple. Dacă ai deja o activitate profesională, discuția inițială se adaptează nivelului tău.</p></details>
-    <details><summary>Ghidul de bază este cu adevărat gratuit?</summary><p>Da. Este un singur document PDF cu informații de bază, pe care îl parcurgi în ritmul tău. Îl primești după completarea formularului și confirmarea adresei de email. Nu îți cer numărul de telefon pentru ghid.</p><p>Dacă te abonezi separat la newsletter, primești periodic informații și exemple suplimentare. Abonarea la newsletter nu este obligatorie pentru primirea PDF-ului.</p></details>
+    <details><summary>Nu cunosc AI. Trebuie să învăț mai întâi?</summary><p>Nu separat și nu teoretic. Pornim de la munca ta reală, iar teoria necesară specific activității tale o asimilezi pas cu pas, aplicată direct în timpul implementării.</p></details>
+    <details><summary>Ghidul de orientare este cu adevărat gratuit?</summary><p>Da. Este un document PDF practic, „Unde poate intra AI în munca ta?”, pentru profesioniști independenți și echipe. Îl primești după completarea formularului și confirmarea adresei de email. Nu îți cer numărul de telefon pentru ghid.</p><p>Dacă te abonezi separat la newsletter, primești periodic exemple practice suplimentare. Abonarea la newsletter nu este obligatorie pentru primirea PDF-ului.</p></details>
     <details><summary>Cât costă consultanța sau implementarea?</summary><p>Prima discuție este scurtă, gratuită și de cunoaștere. Dacă mergem mai departe, stabilim direct prețul consultanței în funcție de ce se dorește, de proces, de instrumentele necesare și de nivelul de instruire, înainte de începerea lucrului.</p></details>
     <details><summary>Trebuie să știu deja ce instrument AI vreau?</summary><p>Nu. Pornim de la sarcina ta, nu de la un produs. Alegem instrumentul după ce înțelegem procesul, datele și bugetul.</p></details>
     <details><summary>Ce se întâmplă cu datele mele?</summary><p>Datele din formular sunt folosite pentru a-ți răspunde și, numai dacă îți dai acordul separat, pentru emailuri educative sau de marketing. Nu le vând și nu le dau altor persoane, în afara serviciilor tehnice necesare funcționării site-ului și trimiterii emailurilor. Poți cere accesul, corectarea sau ștergerea lor și îți poți retrage consimțământul oricând.</p></details>
     <details><summary>Datele firmei mele vor ajunge în instrumente AI?</summary><p>Numai în condițiile stabilite împreună. Înainte de implementare discutăm ce date pot fi folosite, ce date trebuie excluse sau anonimizate, cine are acces și unde este obligatorie aprobarea umană.</p></details>
     <details><summary>Promiți că voi economisi un anumit număr de ore?</summary><p>Nu promit cifre înainte să văd cum lucrezi. Stabilim împreună un obiectiv măsurabil pentru pilot și îl verificăm la final. Dacă automatizarea nu are sens, îți spun asta înainte să investești în ea.</p></details>
     <details><summary>În cât timp îmi răspunzi?</summary><p>Pentru cererile de consultanță, te contactez personal de regulă în câteva ore și cel târziu în 24 de ore în zilele lucrătoare, în funcție de calificare. Pentru ghidul gratuit, emailul de confirmare și PDF-ul sunt trimise automat după confirmarea adresei.</p></details>
-  </div>
-</section>
-
-<section id="confidentialitate">
-  <div class="wrap">
-    <h2>Politica de confidențialitate</h2>
-    <p>Operator de date: <strong>NICU OLAH - Soluții AI</strong>. Contact pentru întrebări privind datele personale: <a href="mailto:olahnicu@gmail.com">olahnicu@gmail.com</a>.</p>
-    <p>Datele completate în formular sunt folosite pentru livrarea ghidului PDF sau pentru răspunsul la cererea de consultanță, după caz. Consimțământul pentru newsletter este separat și opțional; refuzul sau retragerea lui nu împiedică primirea ghidului și nu anulează o cerere de consultanță aflată în desfășurare.</p>
-    <p>Datele nu sunt vândute. Ele pot fi prelucrate de serviciile tehnice necesare găzduirii site-ului, trimiterii emailurilor și gestionării cererilor. Poți cere accesul la date, corectarea sau ștergerea lor și îți poți retrage consimțământul oricând, scriind la adresa de mai sus.</p>
   </div>
 </section>
 
@@ -773,6 +872,15 @@ footer nav{display:flex;flex-direction:column;gap:6px}
     <p class="cert-note">Lista a fost verificată pe profilul LinkedIn în decembrie 2026. Datele afișate sunt luna și anul trecute pe profil pentru fiecare certificare. Profilul complet este disponibil la <a href="https://www.linkedin.com/in/nicolaeolah/" target="_blank" rel="noopener noreferrer">linkedin.com/in/nicolaeolah</a>.</p>
   </div>
 </section>
+<section id="confidentialitate">
+  <div class="wrap">
+    <h2>Politica de confidențialitate</h2>
+    <p>Operator de date: <strong>NICU OLAH - Soluții AI</strong>. Contact pentru întrebări privind datele personale: <a href="mailto:olahnicu@gmail.com">olahnicu@gmail.com</a>.</p>
+    <p>Datele completate în formular sunt folosite pentru livrarea ghidului PDF sau pentru răspunsul la cererea de consultanță, după caz. Consimțământul pentru newsletter este separat și opțional; refuzul sau retragerea lui nu împiedică primirea ghidului și nu anulează o cerere de consultanță aflată în desfășurare.</p>
+    <p>Datele nu sunt vândute. Ele pot fi prelucrate de serviciile tehnice necesare găzduirii site-ului, trimiterii emailurilor și gestionării cererilor. Poți cere accesul la date, corectarea sau ștergerea lor și îți poți retrage consimțământul oricând, scriind la adresa de mai sus.</p>
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -816,7 +924,7 @@ const CONFIG = {
   formVersion: "2026-12-14-v2",
   consentTexts: {
     raspuns: "Sunt de acord să fiu contactat(ă) în legătură cu cererea mea, conform politicii de confidențialitate. Îmi pot retrage consimțământul oricând.",
-    newsletterIncepator: "Vreau să primesc periodic newsletterul cu informații și exemple practice despre folosirea AI. Mă pot dezabona oricând.",
+    newsletterGhid: "Vreau să primesc periodic newsletterul cu informații și exemple practice despre folosirea AI. Mă pot dezabona oricând.",
     newsletterFreelancer: "Vreau să primesc ocazional exemple practice și noutăți despre automatizarea muncii cu AI. Mă pot dezabona oricând.",
     newsletterCompanie: "Vreau să primesc ocazional exemple practice și noutăți despre automatizarea proceselor cu AI. Mă pot dezabona oricând."
   }
@@ -830,12 +938,12 @@ const emailLabel = document.getElementById("email-label");
 let submitting = false;
 
 const buttonText = {
-  incepator: "Trimite-mi ghidul PDF gratuit",
+  ghid: "Trimite-mi ghidul de orientare",
   freelancer: "Cere discuția inițială gratuită",
   companie: "Cere discuția inițială gratuită"
 };
 const successText = {
-  incepator: ["Verifică-ți emailul", "Ți-am trimis un mesaj de confirmare. Apasă linkul din email ca să primești ghidul de bază în format PDF. Dacă nu îl găsești în câteva minute, verifică și folderul Spam sau Promoții."],
+  ghid: ["Verifică-ți emailul", "Ți-am trimis un mesaj de confirmare. Apasă linkul din email ca să primești ghidul de orientare în format PDF. Dacă nu îl găsești în câteva minute, verifică și folderul Spam sau Promoții."],
   freelancer: ["Cererea ta a ajuns la mine", "Mulțumesc. Citesc răspunsurile tale și îți răspund personal de regulă în câteva ore și cel târziu în 24 de ore în zilele lucrătoare. Dacă are sens să continuăm, stabilim împreună pașii și prețul consultanței, în funcție de ce îți dorești."],
   companie: ["Cererea ta a ajuns la mine", "Mulțumesc. Analizez procesul descris și îți răspund personal de regulă în câteva ore și cel târziu în 24 de ore în zilele lucrătoare, cu pașii următori sau cu întrebările necesare pentru o discuție utilă."]
 };
@@ -980,7 +1088,7 @@ form.addEventListener("submit", async event => {
     utilizare_ai: "",
     scor: null,
     categorie: null,
-    stadiu: segment === "incepator" ? "Ghid cerut" : "Nou",
+    stadiu: segment === "ghid" ? "Ghid cerut" : "Nou",
     consimtamant_raspuns: false,
     consimtamant_raspuns_data: null,
     consimtamant_raspuns_text: "",
@@ -993,14 +1101,14 @@ form.addEventListener("submit", async event => {
     ...sourceData()
   };
 
-  if (segment === "incepator") {
+  if (segment === "ghid") {
     data.utilizare_ai = value("utilizare_ai");
     data.consimtamant_newsletter = checked("consimtamant_newsletter");
     if (data.consimtamant_newsletter) {
       data.consimtamant_newsletter_data = now;
-      data.consimtamant_newsletter_text = CONFIG.consentTexts.newsletterIncepator;
+      data.consimtamant_newsletter_text = CONFIG.consentTexts.newsletterGhid;
     }
-    data.taguri = ["segment:incepator", "ghid-pdf:cerut"];
+    data.taguri = ["segment:ghid-orientare", "ghid-pdf:cerut"];
     if (data.consimtamant_newsletter) data.taguri.push("newsletter:abonat");
   }
 
