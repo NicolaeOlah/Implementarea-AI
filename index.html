@@ -51,7 +51,7 @@ section{padding:72px 0}
 .ico{width:72px;height:72px;border-radius:50%;display:grid;place-items:center}
 .ico svg{width:34px;height:34px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .i1{background:var(--mint)} .i2{background:var(--sand)} .i3{background:var(--sky)}
-.path p{margin:6px 0 0;color:var(--muted)}
+.path p{margin:6px 0 0;color:var(--muted);max-width:58ch}
 .path ul{margin:12px 0 0;padding-left:20px;color:var(--text)}
 .who{font-weight:700;color:var(--teal);margin:0;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
 .path .micro{margin-top:10px}
@@ -326,8 +326,12 @@ section p,section li{max-width:none}
 .panel{max-width:none}
 .hero h1{max-width:none}
 h2,h3{max-width:none}
+
+
+/* Textul cardurilor până la dreapta: butonul trece sub text */
 .path{display:block}
 .path .btn{display:inline-block;margin-top:24px}
+
 </style>
 </head>
 <body>
@@ -378,13 +382,13 @@ h2,h3{max-width:none}
       <div>
         <p class="who">Profesioniști independenți</p>
         <h3>Îmi cunosc profesia. Vreau AI în munca mea.</h3>
-        <p>Identificăm sarcinile repetitive care îți consumă timpul și construim o soluție practică, potrivită activității tale: răspunsuri către clienți, oferte, documente, conținut, cercetare sau organizarea informațiilor.</p>
+        <p>Identificăm sarcinile repetitive care îți consumă timpul și construim o soluție practică, potrivită activității tale: răspunsuri către clienți, oferte, documente, conținut, cercetare sau organizarea informațiilor — acestea sunt doar exemple; necesitățile și soluțiile specifice pot fi cu totul altele.</p>
         <ul>
           <li>o hartă clară a sarcinilor care merită automatizate;</li>
           <li>instrumentele potrivite, fără să plătești pentru tot ce apare pe piață;</li>
           <li>un flux de lucru testat și explicat pas cu pas.</li>
         </ul>
-        <p class="micro">Îți răspund personal de regulă în câteva ore și cel târziu în 24 de ore în zilele lucrătoare.</p>
+        <p class="micro">Îți răspund de regulă în câteva ore și cel târziu în 24 de ore în zilele lucrătoare.</p>
       </div>
       <a class="btn btn-line" href="#contact" data-pick="freelancer">Cere discuția inițială gratuită</a>
     </article>
@@ -477,7 +481,7 @@ h2,h3{max-width:none}
         <label class="f phone-field" hidden>Număr de telefon<input type="tel" name="telefon_freelancer" autocomplete="tel" placeholder="+40 ..."></label>
         <label class="check"><input type="checkbox" name="consimtamant_raspuns_freelancer"><span>Sunt de acord să fiu contactat(ă) în legătură cu cererea mea, conform <a href="#confidentialitate">politicii de confidențialitate</a>. Îmi pot retrage consimțământul oricând.</span></label>
         <label class="check"><input type="checkbox" name="consimtamant_newsletter_freelancer"><span>Vreau să primesc ocazional exemple practice și noutăți despre automatizarea muncii cu AI. Mă pot dezabona oricând.</span></label>
-        <p class="micro">Îți răspund personal de regulă în câteva ore și cel târziu în 24 de ore în zilele lucrătoare. Discuția este scurtă și de cunoaștere, fără obligația de a continua.</p>
+        <p class="micro">Îți răspund de regulă în câteva ore și cel târziu în 24 de ore în zilele lucrătoare. Discuția este scurtă și de cunoaștere, fără obligația de a continua.</p>
       </div>
 
       <div class="branch" data-branch="companie">
@@ -518,7 +522,7 @@ h2,h3{max-width:none}
         <label class="f phone-field" hidden>Număr de telefon<input type="tel" name="telefon_companie" autocomplete="tel" placeholder="+40 ..."></label>
         <label class="check"><input type="checkbox" name="consimtamant_raspuns_companie"><span>Sunt de acord să fiu contactat(ă) în legătură cu cererea mea, conform <a href="#confidentialitate">politicii de confidențialitate</a>. Îmi pot retrage consimțământul oricând.</span></label>
         <label class="check"><input type="checkbox" name="consimtamant_newsletter_companie"><span>Vreau să primesc ocazional exemple practice și noutăți despre automatizarea proceselor cu AI. Mă pot dezabona oricând.</span></label>
-        <p class="micro">Îți răspund personal de regulă în câteva ore și cel târziu în 24 de ore în zilele lucrătoare. Discuția este scurtă și gratuită; clarificăm mai întâi procesul și datele implicate.</p>
+        <p class="micro">Îți răspund de regulă în câteva ore și cel târziu în 24 de ore în zilele lucrătoare. Discuția este scurtă și gratuită; clarificăm mai întâi procesul și datele implicate.</p>
       </div>
 
       <div class="hp" aria-hidden="true"><label>Nu completa<input type="text" name="firma_site" tabindex="-1" autocomplete="off"></label></div>
@@ -532,7 +536,7 @@ h2,h3{max-width:none}
   <div class="wrap">
     <div class="intro">
       <h2>Ce poate fi automatizat, concret?</h2>
-      <p style="margin-top:14px">Exemplele de mai jos sunt puncte de pornire, nu rezultate promise. Soluția potrivită depinde de activitatea, volumul de muncă și datele tale.</p>
+      <p style="margin-top:14px">Exemplele de mai jos sunt posibile puncte de pornire, nu rezultate promise. Soluțiile pot fi mult mai multe și diferite, în funcție de activitatea, volumul de muncă, necesitățile și datele tale.</p>
     </div>
     <div class="two">
       <article class="card">
@@ -542,7 +546,8 @@ h2,h3{max-width:none}
           <li>transformarea notițelor în documente, planuri sau liste de acțiuni;</li>
           <li>cercetare și rezumarea informațiilor din mai multe surse;</li>
           <li>adaptarea aceluiași conținut pentru email, site și rețele sociale;</li>
-          <li>organizarea cererilor primite și pregătirea răspunsurilor pentru aprobare.</li>
+          <li>organizarea cererilor primite și pregătirea răspunsurilor pentru aprobare;</li>
+          <li>și multe alte fluxuri specifice profesiei tale, construite după necesitățile tale reale.</li>
         </ul>
       </article>
       <article class="card">
@@ -552,11 +557,12 @@ h2,h3{max-width:none}
           <li>pregătirea rapoartelor recurente din date existente;</li>
           <li>extragerea informațiilor din documente și formulare;</li>
           <li>sprijin pentru onboarding și răspunsuri interne frecvente;</li>
-          <li>pregătirea documentelor standard, cu verificare și aprobare umană.</li>
+          <li>pregătirea documentelor standard, cu verificare și aprobare umană;</li>
+          <li>și multe alte procese specifice companiei tale, construite după necesitățile reale ale echipei.</li>
         </ul>
       </article>
     </div>
-    <p style="margin-top:28px">Dacă sarcina ta nu apare aici, descrie-o în formular. Îți spun sincer dacă merită automatizată sau dacă o soluție mai simplă este suficientă.</p>
+    <p style="margin-top:28px">Dacă sarcina ta nu apare aici, descrie-o în formular. Evaluăm împreună dacă automatizarea este justificată sau dacă o soluție mai simplă este suficientă.</p>
   </div>
 </section>
 
@@ -567,9 +573,9 @@ h2,h3{max-width:none}
     <ol class="stepgrid">
       <li><b>1</b><h3>Descrii munca ta</h3><p>Completezi formularul cu sarcina repetitivă, volumul ei și rezultatul dorit. Discuția pornește de la munca ta reală.</p></li>
       <li><b>2</b><h3>Clarificăm împreună</h3><p>Te contactez personal pentru o discuție scurtă și gratuită. Stabilim dacă are sens, pasul următor și prețul.</p></li>
-      <li><b>3</b><h3>Alegem soluția</h3><p>Comparăm opțiunile după utilitate, cost, siguranță și ușurință. Nu alegem un instrument doar pentru că este nou.</p></li>
+      <li><b>3</b><h3>Alegem soluția</h3><p>Comparăm opțiunile după utilitate, cost, siguranță și adaptare la experiența clientului. Nu alegem un instrument doar pentru că este nou.</p></li>
       <li><b>4</b><h3>Implementăm și testăm</h3><p>Configurăm fluxul, îl testăm pe exemple reale și stabilim unde verificarea și aprobarea umană sunt obligatorii.</p></li>
-      <li><b>5</b><h3>Operăm și devii autonom</h3><p>Asimilezi teoria necesară specific muncii tale, aplicată pas cu pas. Supraveghem, măsurăm și îmbunătățim fluxul.</p></li>
+      <li><b>5</b><h3>Operăm și devii autonom</h3><p>Asimilezi teoria necesară specific muncii tale. Prin consultanță continuă, rămâi instruit în schimbările tehnologice.</p></li>
     </ol>
   </div>
 </section>
@@ -583,12 +589,12 @@ h2,h3{max-width:none}
       <article class="card">
         <p class="num">1 · Gratuit</p>
         <h3>Discuție inițială gratuită</h3>
-        <p>Pentru profesioniști independenți și companii interesate de consultanță și implementare. Este o discuție scurtă, inițiată de mine, în care ne cunoaștem și clarificăm ce îți dorești. Dacă are sens să continuăm, stabilim direct prețul consultanței, în funcție de obiectiv și de complexitate.</p>
+        <p>Discuția inițială gratuită este o discuție scurtă cu profesioniști independenți și companii interesate de consultanță și implementare, în care ne cunoaștem și clarificăm ce îți dorești. Dacă are sens să continuăm, stabilim direct prețul consultanței, în funcție de obiectiv și de complexitate.</p>
       </article>
       <article class="card">
         <p class="num">2 · Pilot</p>
         <h3>Pilot pe un flux real</h3>
-        <p>Alegem o singură sarcină sau un singur proces, cu livrabile, termen și criteriu de succes stabilite înainte de începere.</p>
+        <p>În majoritatea cazurilor alegem o singură sarcină sau un singur proces. Dacă îți asumi implementarea mai multor sarcini în bloc, construim soluția pentru ansamblu, cu livrabile, termen și criteriu de succes stabilite înainte de începere.</p>
       </article>
       <article class="card">
         <p class="num">3 · Implementare</p>
@@ -598,10 +604,10 @@ h2,h3{max-width:none}
       <article class="card">
         <p class="num">4 · Operare</p>
         <h3>Operare și autonomie</h3>
-        <p>Supraveghem fluxul, semnalăm excepțiile, măsurăm rezultatul și îl îmbunătățim. Devii autonom treptat, fără să fii abandonat după livrare.</p>
+        <p>Prin colaborarea continuă cu noi, îți administrezi autonom fluxurile și soluțiile implementate. Intervenim atunci când ai nevoie de sprijin în administrarea lor sau în adaptarea la schimbările tehnologice.</p>
       </article>
     </div>
-    <p class="micro" style="margin-top:24px">Prețul consultanței și al implementării se stabilește direct cu tine, în funcție de ce se dorește, înainte de începerea lucrului. Nu plătești pentru o promisiune vagă de „transformare AI”.</p>
+    <p class="micro" style="margin-top:24px">Prețul consultanței și al implementării se stabilește direct cu tine, în funcție de ce se dorește, înainte de începerea lucrului. Plătești doar ceea ce îți poți asuma dintre soluțiile recomandate și implementate de noi, conform înțelegerii stabilite împreună.</p>
   </div>
 </section>
 
