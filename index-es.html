@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implementación y operación de flujos de IA | Nicu Olah</title>
+<meta name="description" content="Implemento y opero flujos de IA para profesionales independientes y empresas de ámbitos ajenos a la IA, partiendo del trabajo real, con teoría aplicada paso a paso y control humano.">
+<style>
+:root{
+  --teal:#134D4A; --ink:#0F3B38; --gold:#B98E45; --cream:#F7F6F2; --paper:#FFFFFF;
+  --mint:#B6DDC0; --sand:#F1D2A3; --sky:#B5D4F1; --line:#DAD7CC; --text:#24413E; --muted:#5B706D;
+  --serif:Georgia,"Times New Roman",serif; --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--text);font:17px/1.65 var(--sans);-webkit-text-size-adjust:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--serif);color:var(--ink);line-height:1.15;margin:0}
+h1{font-size:clamp(2.3rem,6.4vw,4rem);max-width:17ch;font-weight:700}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:700}
+h3{font-size:1.3rem}
+p{margin:0 0 1em}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rule{width:72px;height:3px;background:var(--gold);margin:26px 0}
+.btn{display:inline-block;font:600 1rem var(--sans);padding:14px 24px;border-radius:6px;border:2px solid var(--teal);text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn-main{background:var(--teal);color:#fff}
+.btn-main:hover{background:var(--ink)}
+.btn-line{background:transparent;color:var(--teal)}
+.btn-line:hover{background:var(--teal);color:#fff}
+.btn[disabled]{opacity:.65;cursor:wait}
+header.top{padding:22px 0}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font:700 1.15rem var(--serif);color:var(--ink);text-decoration:none;line-height:1.2}
+.brand small{display:block;font:600 .78rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+nav.main{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:flex-end}
+nav.main a{color:var(--ink);text-decoration:none;font-size:.95rem}
+nav.main a.btn{color:#fff}
+.eyebrow{font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-size:.82rem;margin-bottom:18px}
+.hero{padding:56px 0 84px}
+.hero .lead{font-size:1.2rem;max-width:48ch;color:var(--text)}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.micro{font-size:.94rem;color:var(--muted)}
+.trust{display:flex;flex-wrap:wrap;gap:10px 26px;list-style:none;padding:0;margin:34px 0 0;color:var(--ink);font-weight:600}
+.trust li::before{content:"✓";color:var(--gold);margin-right:8px}
+section{padding:72px 0}
+.paths,.examples,.offer,.contact{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.intro{max-width:62ch;margin-bottom:34px}
+.path{display:grid;grid-template-columns:72px 1fr auto;gap:22px;align-items:center;padding:28px 0;border-top:1px solid var(--line)}
+.path:first-of-type{border-top:0}
+.ico{width:72px;height:72px;border-radius:50%;display:grid;place-items:center}
+.ico svg{width:34px;height:34px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.i1{background:var(--mint)} .i2{background:var(--sand)} .i3{background:var(--sky)}
+.path p{margin:6px 0 0;color:var(--muted);max-width:58ch}
+.path ul{margin:12px 0 0;padding-left:20px;color:var(--text)}
+.who{font-weight:700;color:var(--teal);margin:0;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem}
+.path .micro{margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.card{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:28px}
+.card ul,.offer ul{margin:14px 0 0;padding-left:20px}
+.steps{background:var(--teal);color:#E9F1EF}
+.steps h2{color:#fff}
+.steps .rule{margin:20px 0 38px}
+.stepgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;list-style:none;margin:0;padding:0}
+.stepgrid li{border-top:2px solid var(--gold);padding-top:16px}
+.stepgrid b{display:block;font:700 2rem var(--serif);color:var(--gold);line-height:1}
+.stepgrid h3{color:#fff;font-size:1.12rem;margin:10px 0 6px}
+.stepgrid p{margin:0;font-size:.95rem;color:#CFE0DC}
+.offergrid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.offer .num{font:700 1rem var(--sans);color:var(--gold);text-transform:uppercase;letter-spacing:.1em}
+.about .cols{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.about ul{margin:0;padding:22px 24px;list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.about li{padding:8px 0 8px 22px;position:relative}
+.about li::before{content:"";position:absolute;left:0;top:18px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.panel{max-width:720px;border:1px solid var(--line);border-radius:12px;padding:30px;background:var(--cream)}
+fieldset{border:0;margin:0 0 24px;padding:0}
+legend{font:700 1.15rem var(--serif);color:var(--ink);margin-bottom:12px;padding:0}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);cursor:pointer}
+.opt:has(input:checked){border-color:var(--teal);background:#EAF4EF}
+.opt input{margin-top:5px;accent-color:var(--teal)}
+.opt span{display:block}
+.opt small{display:block;color:var(--muted);font-size:.9rem}
+label.f{display:block;font-weight:600;margin-bottom:16px}
+label.f input,label.f textarea,label.f select{display:block;width:100%;margin-top:6px;padding:12px 13px;font:1rem var(--sans);border:1.5px solid var(--line);border-radius:6px;background:var(--paper);color:var(--text)}
+label.f textarea{min-height:112px;resize:vertical}
+label.f input:focus,label.f textarea:focus,label.f select:focus{border-color:var(--teal)}
+.help{display:block;font-weight:400;color:var(--muted);font-size:.9rem;margin-top:5px}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;margin:6px 0 18px}
+.check input{margin-top:5px;accent-color:var(--teal);width:18px;height:18px;flex:none}
+.branch{display:none}
+.branch.active{display:block}
+#msg{margin-top:18px;padding:14px 16px;border-radius:8px;display:none}
+#msg.err{display:block;background:#FBECEA;border:1px solid #D9A39C;color:#6E2A22}
+#msg.ok{display:block;background:#EAF4EF;border:1px solid #9CC9B0;color:#0F3B38}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{font:700 1.1rem var(--serif);color:var(--ink);cursor:pointer}
+details p{margin:10px 0 0;color:var(--text);max-width:66ch}
+footer{background:var(--ink);color:#C9DAD6;padding:40px 0;font-size:.95rem}
+footer a{color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
+footer nav{display:flex;flex-direction:column;gap:6px}
+#confidentialitate{padding:48px 0;font-size:.95rem;background:var(--cream)}
+#confidentialitate h2{font-size:1.4rem;margin-bottom:12px}
+
+/* Certificaciones y formación: estilos limitados a la sección interna */
+#certificate{background:var(--cream);border-top:1px solid var(--line);padding:0}
+#certificate .cert-wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+#certificate .cert-hero{padding:72px 0 56px}
+#certificate .cert-eyebrow{font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-size:.82rem;margin-bottom:18px}
+#certificate .cert-hero h2{font-size:clamp(2.1rem,5vw,3.4rem);max-width:16ch}
+#certificate .cert-rule{width:72px;height:3px;background:var(--gold);margin:26px 0}
+#certificate .cert-lead{font-size:1.16rem;max-width:58ch}
+#certificate .cert-summary{display:flex;flex-wrap:wrap;gap:10px 28px;list-style:none;padding:0;margin:30px 0 0;color:var(--ink);font-weight:600}
+#certificate .cert-summary li::before{content:"✓";color:var(--gold);margin-right:8px}
+#certificate .cert-jump{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:28px 0}
+#certificate .cert-jump h3{font-size:1.25rem;margin-bottom:14px}
+#certificate .cert-jump ul{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+#certificate .cert-jump a{display:inline-block;padding:8px 13px;border:1.5px solid var(--line);border-radius:999px;background:var(--cream);color:var(--ink);text-decoration:none;font-size:.95rem;font-weight:600}
+#certificate .cert-jump a:hover{border-color:var(--teal);background:#EAF4EF}
+#certificate .cert-jump span{color:var(--muted);font-weight:400}
+#certificate .cert-group{padding:54px 0 8px}
+#certificate .cert-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;border-bottom:2px solid var(--gold);padding-bottom:14px;margin-bottom:8px}
+#certificate .cert-group-head h3{font-size:clamp(1.45rem,3vw,2rem)}
+#certificate .cert-group-head p{margin:0;color:var(--muted);white-space:nowrap}
+#certificate .cert-list{list-style:none;margin:0;padding:0}
+#certificate .cert-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 28px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+#certificate .cert-item h4{font-family:var(--serif);color:var(--ink);font-size:1.08rem;line-height:1.35;margin:0}
+#certificate .cert-meta{margin:5px 0 0;color:var(--muted);font-size:.95rem}
+#certificate .cert-sic{font:400 .85rem var(--sans);color:var(--muted)}
+#certificate .cert-verify{font-weight:700;text-decoration:none;white-space:nowrap}
+#certificate .cert-verify:hover{text-decoration:underline}
+#certificate .cert-no-link{color:var(--muted);font-size:.92rem;text-align:right;max-width:24ch}
+#certificate .cert-course{margin:64px 0 76px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:30px}
+#certificate .cert-course-label{font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-size:.8rem;margin-bottom:10px}
+#certificate .cert-course h3{font-size:clamp(1.45rem,3vw,2rem)}
+#certificate .cert-course p{max-width:64ch}
+#certificate .cert-btn{display:inline-block;font:600 1rem var(--sans);padding:13px 22px;border-radius:6px;border:2px solid var(--teal);background:var(--teal);color:#fff;text-decoration:none}
+#certificate .cert-btn:hover{background:var(--ink)}
+#certificate .cert-note{color:var(--muted);font-size:.94rem;max-width:68ch;padding-bottom:64px}
+@media(max-width:680px){#certificate .cert-item{grid-template-columns:1fr}#certificate .cert-verify,#certificate .cert-no-link{justify-self:start;text-align:left;max-width:none}#certificate .cert-group-head{align-items:flex-start;flex-direction:column;gap:4px}#certificate .cert-hero{padding-top:56px}#certificate .cert-course{padding:22px}}
+@media (max-width:900px){.stepgrid{grid-template-columns:repeat(2,1fr)}nav.main a:not(.btn){display:none}}
+@media (max-width:820px){
+  .path{grid-template-columns:56px 1fr}
+  .path .btn{grid-column:1 / -1;justify-self:start}
+  .ico{width:56px;height:56px}
+  .about .cols,.two,.offergrid{grid-template-columns:1fr;gap:28px}
+  section{padding:56px 0}
+}
+@media (max-width:520px){.stepgrid{grid-template-columns:1fr}.panel{padding:20px}.hero{padding-top:38px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* Plantilla más atractiva: capa visual premium, sin cambiar el contenido ni la funcionalidad */
+:root{
+  --teal:#0E4F4A; --ink:#082F2C; --gold:#C79A4B; --gold-2:#E5C27A;
+  --cream:#F6F3EC; --paper:#FFFFFF; --line:#E2DCCB; --text:#294743; --muted:#617671;
+  --shadow:0 24px 60px rgba(8,47,44,.14); --shadow-soft:0 14px 38px rgba(8,47,44,.10);
+}
+body{background:linear-gradient(180deg,#F8F5EE 0%,#F3EFE5 100%)}
+.wrap{max-width:1120px;padding:0 24px}
+header.top{position:sticky;top:0;z-index:50;padding:14px 0;background:rgba(248,245,238,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(14,79,74,.10)}
+.brand{font-size:1.22rem;letter-spacing:.01em}
+.brand small{color:var(--gold);letter-spacing:.22em}
+nav.main a{font-weight:600}
+nav.main a:not(.btn){position:relative;padding:8px 0}
+nav.main a:not(.btn)::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:2px;background:var(--gold);transition:right .25s ease}
+nav.main a:not(.btn):hover::after{right:0}
+.btn{border-radius:999px;padding:15px 26px;border-width:1.5px;box-shadow:0 10px 24px rgba(14,79,74,.14);transition:transform .2s ease,box-shadow .2s ease,background .2s ease,color .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(14,79,74,.18)}
+.btn-main{background:linear-gradient(135deg,#0E4F4A,#17766D);color:#fff}
+.btn-line{background:rgba(255,255,255,.72)}
+.hero{position:relative;overflow:hidden;margin:28px auto 0;max-width:1120px;border-radius:36px;padding:88px 0 76px;color:#EDF6F2;background:linear-gradient(135deg,#082F2C 0%,#0E4F4A 62%,#145A53 100%);box-shadow:var(--shadow)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(90deg,transparent,black 35%,black);pointer-events:none}
+.hero::after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.16);border-radius:50%;right:-150px;top:-170px;box-shadow:0 0 0 54px rgba(255,255,255,.025),0 0 0 112px rgba(255,255,255,.018);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold-2);background:rgba(255,255,255,.08);border:1px solid rgba(229,194,122,.35);border-radius:999px;padding:8px 14px}
+.hero .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold-2);box-shadow:0 0 0 5px rgba(229,194,122,.16)}
+.hero h1{color:#fff;font-size:clamp(2.7rem,6.2vw,4.9rem);max-width:13.5ch;letter-spacing:-.025em}
+.hero .rule{width:92px;height:4px;border-radius:999px;background:var(--gold);margin:32px 0}
+.hero .lead{color:#DDECE7;font-size:1.28rem;max-width:52ch}
+.hero .micro{color:#BFD5CF}
+.hero .btn-main{background:#FFFFFF;border-color:#FFFFFF;color:#0B3D39}
+.hero .btn-line{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.42);color:#fff;box-shadow:none}
+.hero .btn-line:hover{background:rgba(255,255,255,.16);color:#fff}
+.trust{gap:12px;margin-top:38px}
+.trust li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:10px 16px;color:#F2F7F4;font-size:.94rem}
+.trust li::before{color:var(--gold-2)}
+section{padding:88px 0}
+.paths,.examples,.offer,.contact{background:transparent;border:0}
+.intro{max-width:68ch}
+h2{letter-spacing:-.018em}
+.path{margin-top:22px;padding:34px;border:1px solid rgba(14,79,74,.12);border-radius:28px;background:rgba(255,255,255,.92);box-shadow:var(--shadow-soft);transition:transform .25s ease,box-shadow .25s ease}
+.path:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.path:first-of-type{border-top:1px solid rgba(14,79,74,.12)}
+.ico{width:80px;height:80px;border-radius:24px;box-shadow:inset 0 0 0 1px rgba(8,47,44,.08)}
+.i1{background:linear-gradient(145deg,#DDF2E2,#B6DDC0)}
+.i2{background:linear-gradient(145deg,#F8E4BC,#EBC98E)}
+.i3{background:linear-gradient(145deg,#DDEBFA,#B5D4F1)}
+.who{color:var(--gold);letter-spacing:.14em}
+.path h3{font-size:1.55rem;margin-top:6px}
+.card{border-radius:26px;padding:34px;border-color:rgba(14,79,74,.12);background:rgba(255,255,255,.92);box-shadow:var(--shadow-soft)}
+.examples .card{position:relative;overflow:hidden}
+.examples .card::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:var(--teal)}
+.steps{margin:0 auto;max-width:1120px;border-radius:36px;background:linear-gradient(135deg,#082F2C,#0E4F4A);box-shadow:var(--shadow)}
+.stepgrid{gap:18px}
+.stepgrid li{border:1px solid rgba(255,255,255,.14);border-top:3px solid var(--gold);border-radius:22px;padding:24px;background:rgba(255,255,255,.06)}
+.stepgrid b{color:var(--gold-2)}
+.offergrid{gap:22px}
+.offer .card{transition:transform .25s ease,box-shadow .25s ease}
+.offer .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.offer .num{display:inline-block;background:#F4E8CF;border-radius:999px;padding:6px 12px;margin-bottom:14px}
+.about ul{border-radius:26px;padding:30px;box-shadow:var(--shadow-soft);border-color:rgba(14,79,74,.12)}
+.panel{max-width:820px;border-radius:30px;padding:38px;background:rgba(255,255,255,.95);box-shadow:var(--shadow);border-color:rgba(14,79,74,.12)}
+.opt{border-radius:16px;padding:16px 18px;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.opt:hover{transform:translateY(-1px);border-color:rgba(14,79,74,.38)}
+.opt:has(input:checked){border-color:var(--teal);background:#EAF4EF;box-shadow:0 10px 24px rgba(14,79,74,.08)}
+label.f input,label.f textarea,label.f select{border-radius:14px;padding:14px 15px}
+details{margin-bottom:14px;padding:20px 24px;border:1px solid rgba(14,79,74,.12);border-radius:20px;background:rgba(255,255,255,.92);box-shadow:0 10px 28px rgba(8,47,44,.06)}
+details:last-of-type{border-bottom:1px solid rgba(14,79,74,.12)}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--gold);font-family:var(--sans);font-size:1.35rem;line-height:1}
+details[open] summary::after{content:"–"}
+#confidentialitate{background:rgba(255,255,255,.55);border-radius:28px;margin:0 auto 72px;max-width:1120px}
+#certificate{background:transparent;border-top:0}
+#certificate .cert-wrap{max-width:1120px}
+#certificate .cert-hero{margin-top:28px;border-radius:36px;padding:76px 54px;color:#EDF6F2;background:linear-gradient(135deg,#082F2C,#0E4F4A);box-shadow:var(--shadow)}
+#certificate .cert-hero h2{color:#fff}
+#certificate .cert-lead{color:#DDECE7}
+#certificate .cert-summary li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:10px 16px;color:#F2F7F4}
+#certificate .cert-jump{margin-top:28px;border:1px solid rgba(14,79,74,.12);border-radius:26px;padding:30px;box-shadow:var(--shadow-soft)}
+#certificate .cert-item{margin-bottom:14px;padding:24px;border:1px solid rgba(14,79,74,.10);border-radius:20px;background:rgba(255,255,255,.92);box-shadow:0 10px 28px rgba(8,47,44,.05)}
+#certificate .cert-course{border-radius:26px;box-shadow:var(--shadow-soft)}
+#certificate .cert-btn{border-radius:999px}
+footer{border-radius:36px 36px 0 0;margin-top:40px}
+@media(max-width:900px){.hero,.steps{margin-left:16px;margin-right:16px}}
+@media(max-width:820px){
+  .hero{padding:62px 0 56px;border-radius:28px}
+  .path{padding:26px;border-radius:24px}
+  .ico{width:62px;height:62px;border-radius:19px}
+  section{padding:64px 0}
+  #certificate .cert-hero{padding:56px 26px;border-radius:28px}
+}
+@media(max-width:520px){
+  .wrap{padding:0 18px}
+  .hero{margin:16px 12px 0;padding:50px 0 44px}
+  .hero h1{font-size:2.55rem}
+  .hero .lead{font-size:1.12rem}
+  .hero .actions .btn{width:100%;text-align:center}
+  .trust li{border-radius:18px}
+  .panel{padding:24px 20px;border-radius:24px}
+  .card{padding:26px}
+  details{padding:18px 20px}
+}
+
+
+/* Ajuste final: el mismo verde azulado plano arriba y en «De la idea al flujo», título más ancho en escritorio */
+.hero,.steps,#certificate .cert-hero{background:#0E4F4A}
+.hero::before,.hero::after{content:none}
+.hero h1{max-width:19ch;font-size:clamp(2.55rem,4.6vw,4.15rem);line-height:1.08}
+.hero .lead{max-width:62ch}
+@media(max-width:820px){.hero h1{max-width:15ch}}
+@media(max-width:520px){.hero h1{max-width:13ch;font-size:2.45rem}}
+
+
+/* Diseño a todo el ancho, estético en escritorio, portátil, tableta y móvil */
+html,body{width:100%;overflow-x:hidden}
+.wrap,#certificate .cert-wrap{width:100%;max-width:none;margin:0 auto;padding-left:clamp(20px,4.5vw,72px);padding-right:clamp(20px,4.5vw,72px)}
+header.top{width:100%}
+.hero,.steps,#certificate .cert-hero{width:100%;max-width:none;margin-left:0;margin-right:0;border-radius:0}
+.hero{margin-top:0;padding-top:clamp(64px,8vw,104px);padding-bottom:clamp(60px,7vw,92px)}
+.hero h1{max-width:24ch;font-size:clamp(2.7rem,5vw,4.7rem)}
+.hero .lead{max-width:76ch}
+.intro{max-width:82ch}
+.path{width:100%}
+.two,.offergrid{width:100%}
+.about .cols{width:100%}
+.panel{width:100%;max-width:980px;margin-left:auto;margin-right:auto}
+#confidentialitate{width:100%;max-width:none;margin-left:0;margin-right:0;border-radius:0}
+#certificate .cert-hero{margin-top:0}
+footer{border-radius:0;margin-top:0}
+@media(min-width:1280px){
+  .path{grid-template-columns:88px minmax(0,1fr) auto;padding:38px 42px}
+  .stepgrid{gap:22px}
+  .two{gap:28px}
+  .offergrid{gap:26px}
+}
+@media(max-width:1024px){
+  .stepgrid{grid-template-columns:repeat(3,1fr)}
+  .hero h1{max-width:20ch}
+}
+@media(max-width:820px){
+  .stepgrid{grid-template-columns:repeat(2,1fr)}
+  .path{grid-template-columns:64px minmax(0,1fr)}
+  .hero h1{max-width:17ch}
+}
+@media(max-width:620px){
+  .wrap,#certificate .cert-wrap{padding-left:18px;padding-right:18px}
+  .hero{padding-top:52px;padding-bottom:48px}
+  .hero h1{max-width:15ch;font-size:2.45rem}
+  .stepgrid{grid-template-columns:1fr}
+  .path{padding:24px 20px}
+  .panel{max-width:none}
+}
+
+
+/* Tarjetas alineadas con limpieza, sin iconos antes del texto */
+.path{grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.path .ico{display:none}
+.path>div{min-width:0}
+.path .btn{white-space:nowrap}
+@media(max-width:820px){
+  .path{grid-template-columns:minmax(0,1fr);gap:22px}
+  .path .btn{grid-column:auto;justify-self:start}
+}
+@media(max-width:520px){
+  .path .btn{width:100%;text-align:center;white-space:normal}
+}
+
+
+/* El texto fluye de izquierda a derecha, hasta el borde de la sección */
+.hero .lead,.intro,.path p,.path ul,.card p,.card ul,.about p,.about ul,
+details p,#certificate .cert-lead,#certificate .cert-note,#certificate .cert-course p,
+section p,section li{max-width:none}
+.panel{max-width:none}
+.hero h1{max-width:none}
+h2,h3{max-width:none}
+
+
+/* Texto de las tarjetas hasta la derecha: el botón pasa debajo del texto */
+.path{display:block}
+.path .btn{display:inline-block;margin-top:24px}
+
+.portrait{width:min(348px,100%);aspect-ratio:4/5;object-fit:cover;border-radius:18px;display:block;margin:1px auto 24px;box-shadow:0 18px 40px rgba(0,60,55,.18)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="NICU OLAH - Soluciones de IA">NICU OLAH<small>Soluciones de IA</small></a>
+    <nav class="main" aria-label="Navegación principal">
+      <a href="#drumuri">Para quién</a>
+      <a href="#cum-lucram">Cómo trabajamos</a>
+      <a href="#oferta">Piloto</a>
+      <a href="#despre">Sobre mí</a>
+      <a href="#intrebari">Preguntas frecuentes</a>
+      <a class="btn btn-main" href="#contact">Solicita tu llamada inicial gratuita</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Implementación y operación de flujos de IA</p>
+    <h1>De las tareas repetitivas a flujos de IA bajo tu control.</h1>
+    <div class="rule"></div>
+    <p class="lead">Implemento y opero flujos de IA para profesionales y empresas de ámbitos ajenos a la IA, partiendo de tu trabajo real, con teoría aplicada paso a paso y control humano.</p>
+    <div class="actions">
+      <a class="btn btn-main" href="#contact">Solicita tu llamada inicial gratuita</a>
+      <a class="btn btn-line" href="#contact" data-pick="ghid">Envíame la guía de orientación</a>
+    </div>
+    <p class="micro" style="margin-top:18px">Recuperas tiempo, respondes más rápido y se te escapan menos tareas, sin perder el control sobre las decisiones. Partimos de tu trabajo real y evaluamos juntos el primer piloto.</p>
+    <ul class="trust">
+      <li>Más de 15 años de experiencia en optimización web y más de 3 años de uso continuo de la IA en proyectos reales</li>
+      <li>Formación en IA con IBM, Microsoft, OpenAI, Anthropic, University of Cincinnati y Hugging Face</li>
+      <li>Ofrezco consultoría e implementación de servicios de IA en línea para el mercado de Rumanía y para el mercado internacional</li>
+    </ul>
+  </div>
+</div>
+
+<section class="paths" id="drumuri">
+  <div class="wrap">
+    <div class="intro">
+      <h2>¿Para quién implemento la IA?</h2>
+      <p style="margin-top:14px">Mis servicios de consultoría e implementación de IA no se quedan en la teoría. Te recomiendo y te guío para que asimiles, paso a paso, la parte teórica necesaria específicamente para tu trabajo, aplicada directamente a tu actividad, de modo que al final puedas utilizar la solución de forma independiente y con confianza.</p>
+      <p style="margin-top:14px">Si eres un profesional independiente en un ámbito que no tiene relación con la IA o representas a una empresa y no sabes por dónde empezar con la implementación, partimos de tus tareas reales, identificamos dónde y cómo puede utilizarse la IA y construimos la solución adecuada para tu trabajo.</p>
+    </div>
+
+
+    <article class="path">
+      <div class="ico i2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12" rx="2"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 13h17"/></svg></div>
+      <div>
+        <p class="who">Profesionales independientes</p>
+        <h3>Tengo experiencia en mi profesión. Quiero apoyo para implementar la IA.</h3>
+        <p>Identificamos dónde la IA puede asumir el trabajo repetitivo y las tareas difíciles de realizar solo manualmente, sin que pierdas el control sobre las decisiones, y construimos una solución práctica, adecuada para tu actividad: respuestas a clientes, presupuestos, documentos, contenido, investigación u organización de la información; son solo ejemplos, tus necesidades y las soluciones específicas pueden ser completamente distintas.</p>
+        <ul>
+          <li>un mapa claro de las tareas que merece la pena automatizar;</li>
+          <li>las herramientas adecuadas, sin pagar por todo lo que aparece en el mercado;</li>
+          <li>un flujo de trabajo probado y explicado paso a paso.</li>
+        </ul>
+        <p class="micro">Te respondo normalmente en aproximadamente 24 horas en días laborables.</p>
+      </div>
+      <a class="btn btn-line" href="#contact" data-pick="freelancer">Solicita tu llamada inicial gratuita</a>
+    </article>
+
+    <article class="path">
+      <div class="ico i3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5.5A1.5 1.5 0 0 1 5.5 4h8A1.5 1.5 0 0 1 15 5.5V20M15 10h3.5A1.5 1.5 0 0 1 20 11.5V20M3 20h18M8 8h3M8 12h3M8 16h3"/></svg></div>
+      <div>
+        <p class="who">Equipos y empresas</p>
+        <h3>Represento a una empresa. Quiero apoyo para implementar la IA en nuestros procesos.</h3>
+        <p>Partimos de un proceso existente y comprobamos dónde la IA puede asumir el trabajo repetitivo y las tareas difíciles de realizar solo manualmente, sin que pierdas el control sobre la calidad, los datos y las decisiones. Empezamos con un piloto limitado y medible, no con una transformación vaga de toda la empresa.</p>
+        <ul>
+          <li>la elección del proceso adecuado para el primer piloto;</li>
+          <li>reglas claras para los datos, el acceso y la aprobación humana;</li>
+          <li>implementación, pruebas y formación del equipo.</li>
+        </ul>
+        <p class="micro">La primera llamada es breve, gratuita y para conocernos.</p>
+      </div>
+      <a class="btn btn-line" href="#contact" data-pick="companie">Solicita tu llamada inicial gratuita</a>
+    </article>
+    <article class="path">
+      <div class="ico i1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></div>
+      <div>
+        <p class="who">Guía gratuita de orientación · PDF</p>
+        <h3>¿Dónde puede entrar la IA en tu trabajo?</h3>
+        <p>Una guía práctica para profesionales independientes y equipos que quieren identificar las tareas repetitivas, los flujos adecuados para la IA y los puntos en los que el control humano sigue siendo obligatorio.</p>
+        <ul>
+          <li>una lista de comprobación de las tareas que merece la pena automatizar;</li>
+          <li>ejemplos concretos de flujos de IA en el trabajo real;</li>
+          <li>criterios sencillos para preparar un piloto medible.</li>
+        </ul>
+        <p class="micro">La recibes por correo electrónico. El boletín periódico es opcional.</p>
+      </div>
+      <a class="btn btn-line" href="#contact" data-pick="ghid">Envíame la guía de orientación</a>
+    </article>
+  </div>
+</section>
+
+<section class="offer" id="de-ce-cu-mine">
+  <div class="wrap">
+    <div class="intro"><h2>Por qué trabajar conmigo</h2><p style="margin-top:14px">No empiezo por la herramienta ni enseño solo teoría. Parto de tu trabajo real, elegimos juntos dónde la IA puede asumir las tareas repetitivas y las difíciles de realizar solo manualmente, y asimilas paso a paso, aplicada directamente, la teoría necesaria específicamente para tu actividad.</p></div>
+    <div class="offergrid">
+      <article class="card"><h3>Experiencia digital e IA aplicada</h3><p>Más de 15 años en optimización web y más de 3 años de uso continuo de la IA en proyectos personales y para empresas.</p></article>
+      <article class="card"><h3>Adaptación a tu experiencia</h3><p>La solución se construye para que puedas utilizarla tú o tu equipo, según vuestro nivel de experiencia, sin complejidad innecesaria.</p></article>
+      <article class="card"><h3>Control humano</h3><p>La IA prepara, organiza y señala. La decisión, el precio, el envío y la responsabilidad siguen siendo tuyos.</p></article>
+      <article class="card"><h3>Gestión y autonomía</h3><p>Gracias a una colaboración continua y a una suscripción mensual de consultoría y formación, mantienes tu autonomía y te mantienes al día ante los cambios tecnológicos.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="examples" id="exemple">
+  <div class="wrap">
+    <div class="intro">
+      <h2>¿Qué se puede automatizar, en concreto?</h2>
+      <p style="margin-top:14px">Los ejemplos siguientes son posibles puntos de partida, no resultados prometidos. Las soluciones pueden ser muchas más y distintas, en función de tu actividad, tu volumen de trabajo, tus necesidades y tus datos.</p>
+    </div>
+    <div class="two">
+      <article class="card">
+        <h3>Para profesionales independientes</h3>
+        <ul>
+          <li>la preparación de presupuestos y de respuestas repetitivas a clientes;</li>
+          <li>la transformación de notas en documentos, planes o listas de acciones;</li>
+          <li>la investigación y el resumen de información procedente de varias fuentes;</li>
+          <li>la adaptación de un mismo contenido para correo electrónico, web y redes sociales;</li>
+          <li>la organización de las solicitudes recibidas y la preparación de respuestas para su aprobación;</li>
+          <li>y muchos otros flujos específicos de tu profesión, construidos según tus necesidades reales.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Para empresas</h3>
+        <ul>
+          <li>la clasificación y el resumen de las solicitudes recibidas de clientes;</li>
+          <li>la preparación de informes recurrentes a partir de datos existentes;</li>
+          <li>la extracción de información de documentos y formularios;</li>
+          <li>el apoyo a la incorporación de personal y a las respuestas internas frecuentes;</li>
+          <li>la preparación de documentos estándar, con revisión y aprobación humanas;</li>
+          <li>y muchos otros procesos específicos de tu empresa, construidos según las necesidades reales del equipo.</li>
+        </ul>
+      </article>
+    </div>
+    <p style="margin-top:28px">Si tu tarea no aparece aquí, descríbela en el formulario. Evaluaremos juntos si una solución implementada en colaboración puede ser eficaz en tu flujo de trabajo y en qué condiciones, tanto para las tareas repetitivas como para las difíciles de realizar solo manualmente.</p>
+    <p style="margin-top:24px"><a class="btn btn-main" href="#contact">Solicita tu llamada inicial gratuita</a></p>
+  </div>
+</section>
+
+<section class="offer" id="dovada">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Prueba práctica, no solo teoría</h2>
+      <p style="margin-top:14px">Construyo flujos partiendo de documentos, datos y tareas reales: reglas claras, información organizada, comprobaciones y resultados preparados para la aprobación humana.</p>
+      <p style="margin-top:14px">La misma lógica se aplica a tu trabajo: los documentos, los datos y las tareas difíciles de realizar solo manualmente se convierten en un flujo claro, con aprobación humana antes del envío o de la decisión.</p>
+    </div>
+    <div class="offergrid">
+      <article class="card"><p class="num">Escenario concreto</p><h3>De la solicitud al presupuesto</h3><p>La solicitud del cliente se lee y se entiende en el contexto de tu trabajo, los datos que faltan se señalan antes de que pierdas tiempo en intercambios innecesarios de mensajes y el borrador de respuesta o presupuesto se prepara con la estructura adecuada para su aprobación. Tú revisas el precio, las condiciones y el tono, y después lo envías con confianza. El resultado es una respuesta más rápida, más clara y más fácil de seguir, sin renunciar a tu criterio profesional.</p></article>
+      <article class="card"><p class="num">Escenario concreto</p><h3>Documentos bajo control</h3><p>Los documentos recibidos se inventarían por cliente, periodo y tipo, los que faltan o no están claros se señalan con tiempo y los recordatorios se preparan para su aprobación antes de que su ausencia bloquee el trabajo o provoque retrasos. El equipo ve qué ha llegado, qué falta y qué hay que revisar, sin búsquedas repetidas en correos y carpetas. Tú mantienes el control sobre la comunicación y las decisiones importantes.</p></article>
+      <article class="card"><p class="num">El coste de esperar</p><h3>El tiempo se acumula</h3><p>Una tarea de 1 hora, repetida durante los 22 días laborables mínimos del mes, consume 22 horas al mes: casi 3 días completos de trabajo. Hay casos en los que el trabajo repetitivo afecta a equipos de varias personas y llega a 3–4 horas diarias. Lo importante es lo que se gana cuando se recuperan esas horas: tiempo para los clientes, mejores decisiones y trabajo con valor real. La pregunta no es si se pierde tiempo, sino dónde merece la pena recuperarlo primero.</p></article>
+      <article class="card"><p class="num">Control humano</p><h3>La IA prepara, tú apruebas</h3><p>La IA organiza la información, compara documentos y datos, señala las discrepancias y prepara opciones de respuesta, informes o siguientes pasos para su revisión. La decisión, el precio, el envío y la responsabilidad siguen recayendo en ti o en tu equipo, en los puntos definidos juntos antes de la implementación. Así ganas rapidez y claridad sin ceder el control sobre la calidad, los datos y la relación con el cliente.</p></article>
+    </div>
+    <p style="margin-top:24px"><a class="btn btn-main" href="#contact">Solicita tu llamada inicial gratuita</a></p>
+  </div>
+</section>
+
+<section class="steps" id="cum-lucram">
+  <div class="wrap">
+    <h2>De la idea a un flujo de trabajo funcional</h2>
+    <div class="rule"></div>
+    <ol class="stepgrid">
+      <li><b>1</b><h3>Describe tu trabajo</h3><p>Completa el formulario con la tarea repetitiva o difícil de realizar manualmente, su volumen y el resultado deseado.</p></li>
+      <li><b>2</b><h3>Lo aclaramos juntos</h3><p>Me pongo en contacto contigo para una llamada breve y gratuita. Evaluamos por dónde empezar y las condiciones económicas de la colaboración.</p></li>
+      <li><b>3</b><h3>Elegimos la solución</h3><p>Comparamos las opciones según su utilidad, coste, seguridad y adaptación a la experiencia del cliente. No elegimos una herramienta solo porque sea nueva.</p></li>
+      <li><b>4</b><h3>Lo implementamos en tu proceso</h3><p>Construimos el flujo en el proceso necesario. Asimilas de forma continua, mediante la suscripción mensual, la teoría específica para gestionarlo.</p></li>
+      <li><b>5</b><h3>Lo gestionamos y ganas autonomía</h3><p>Asimilas la teoría necesaria específicamente para tu trabajo. Gracias a la consultoría continua, te mantienes al día ante los cambios tecnológicos.</p></li>
+    </ol>
+    <p style="margin-top:32px"><a class="btn btn-main" href="#contact">Solicita tu llamada inicial gratuita</a></p>
+  </div>
+</section>
+
+<section class="offer" id="oferta">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Empieza con el primer piloto. Amplía al ritmo adecuado para ti.</h2>
+    </div>
+    <div class="offergrid">
+      <article class="card">
+        <p class="num">1 · Gratuita</p>
+        <h3>Llamada inicial gratuita</h3>
+        <p>La llamada inicial gratuita es una conversación breve con profesionales independientes y empresas interesados en la consultoría y la implementación, en la que nos conocemos y aclaramos qué deseas. En el proceso de evaluación adaptado a tu caso concreto, podremos determinar con la mayor precisión posible por dónde y cómo podemos empezar, así como las condiciones económicas de la colaboración, en función de lo que haya que hacer y en un plazo acordado entre ambas partes.</p>
+        <ul><li>aclaramos la tarea o el proceso;</li><li>evaluamos si merece la pena y en qué condiciones;</li><li>determinamos por dónde empezar y las condiciones económicas.</li></ul>
+      </article>
+      <article class="card">
+        <p class="num">2 · Piloto</p>
+        <h3>Piloto en un flujo real</h3>
+        <p>En la mayoría de los casos elegimos una sola tarea o un solo proceso. Si asumes la implementación de varias tareas en bloque, construimos la solución para el conjunto, con entregables, plazo y criterio de evaluación definidos antes de empezar.</p>
+        <ul><li>el flujo construido sobre tu trabajo real;</li><li>reglas de revisión y aprobación humanas;</li><li>criterio de evaluación definido de antemano.</li></ul>
+      </article>
+      <article class="card">
+        <p class="num">3 · Implementación</p>
+        <h3>Implementación y teoría aplicada</h3>
+        <p>Construimos e implementamos el flujo en el proceso en el que sea necesario. Puedes asimilar de forma continua la teoría específica de tu trabajo y necesaria para gestionar estos flujos mediante una suscripción mensual de consultoría y formación.</p>
+        <ul><li>implementación en el proceso necesario;</li><li>teoría específica, asimilada paso a paso;</li><li>adaptación a tu experiencia o a la del equipo.</li></ul>
+      </article>
+      <article class="card">
+        <p class="num">4 · Gestión</p>
+        <h3>Gestión y autonomía</h3>
+        <p>Gracias a tu colaboración continua conmigo, gestionas de forma autónoma los flujos y las soluciones implementadas. Intervengo cuando necesitas apoyo para gestionarlos o adaptarlos a los cambios tecnológicos.</p>
+        <ul><li>gestión autónoma de los flujos;</li><li>apoyo cuando lo necesitas;</li><li>formación continua ante los cambios tecnológicos.</li></ul>
+      </article>
+    </div>
+    <p class="micro" style="margin-top:24px">El proceso comercial es claro: llamada inicial gratuita, evaluación adaptada a tu caso concreto, propuesta con entregables, plazo y condiciones económicas acordadas entre ambas partes, y después el piloto. No empiezas con un compromiso grande ni pagas por una transformación vaga de toda tu actividad. Solo pagas lo que puedas asumir de entre las soluciones que te recomiende e implemente, según lo acordado juntos.</p>
+    <p style="margin-top:24px"><a class="btn btn-main" href="#contact">Solicita tu llamada inicial gratuita</a></p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Cuéntame qué necesitas</h2>
+    <div class="rule"></div>
+    <p>Elige la situación que mejor te describe. El objetivo de esta información es que tengamos un punto de partida sobre tu caso cuando hablemos por teléfono para el siguiente paso.</p>
+
+    <p class="micro" style="margin:18px 0">¿Prefieres primero una conversación breve, sin completar todo el formulario? Escríbeme a <a href="mailto:olahnicu@gmail.com">olahnicu@gmail.com</a> o llámame al <a href="tel:+40756500777">+40 756 500 777</a>. Te respondo normalmente en aproximadamente 24 horas en días laborables.</p>
+    <form class="panel" id="form" novalidate>
+      <fieldset>
+        <legend>¿Qué te describe mejor?</legend>
+        <label class="opt"><input type="radio" name="segment" value="freelancer"><span>Tengo experiencia en mi profesión y quiero apoyo para implementar la IA<small>Profesional independiente</small></span></label>
+        <label class="opt"><input type="radio" name="segment" value="companie"><span>Represento a una empresa y quiero apoyo para implementar la IA en nuestros procesos<small>Empresa</small></span></label>
+        <label class="opt"><input type="radio" name="segment" value="ghid"><span>Quiero primero la guía gratuita de orientación<small>¿Dónde puede entrar la IA en tu trabajo? · PDF</small></span></label>
+      </fieldset>
+
+      <label class="f"><span id="name-label">Nombre</span><input type="text" name="nume" autocomplete="name"></label>
+      <label class="f"><span id="email-label">Dirección de correo electrónico</span><input type="email" name="email" autocomplete="email"></label>
+
+      <div class="branch" data-branch="ghid">
+        <label class="f">¿En qué contexto trabajas? <span class="help">Opcional</span>
+          <select name="utilizare_ai">
+            <option value="">Elige, si quieres</option>
+            <option value="profesionist-independent">Profesional independiente</option>
+            <option value="echipa-firma">Equipo / empresa</option>
+            <option value="inca-nu-stiu">Todavía no lo sé</option>
+          </select>
+        </label>
+        <label class="check"><input type="checkbox" name="consimtamant_newsletter"><span>Quiero recibir periódicamente ejemplos prácticos de flujos de IA en el trabajo real. Puedo darme de baja en cualquier momento.</span></label>
+        <p class="micro">Recibes el PDF tanto si te suscribes al boletín como si no. Sin número de teléfono.</p>
+      </div>
+
+      <div class="branch" data-branch="freelancer">
+        <label class="f">Tu ámbito de actividad<input type="text" name="domeniu" placeholder="Ej.: contabilidad, marketing, consultoría"></label>
+        <label class="f">¿Qué tarea repetitiva te consume más tiempo?<textarea name="sarcina" maxlength="500" placeholder="Describe concretamente la tarea, sus pasos y el resultado deseado."></textarea><span class="help">Máximo 500 caracteres. Bastan dos o tres frases.</span></label>
+        <fieldset>
+          <legend>¿Cuánto tiempo te consume a la semana?</legend>
+          <label class="opt"><input type="radio" name="timp_saptamanal" value="sub-2-ore"><span>Menos de 2 horas</span></label>
+          <label class="opt"><input type="radio" name="timp_saptamanal" value="2-5-ore"><span>2–5 horas</span></label>
+          <label class="opt"><input type="radio" name="timp_saptamanal" value="5-10-ore"><span>5–10 horas</span></label>
+          <label class="opt"><input type="radio" name="timp_saptamanal" value="peste-10-ore"><span>Más de 10 horas</span></label>
+          <label class="opt"><input type="radio" name="timp_saptamanal" value="nu-stiu-inca"><span>Todavía no lo sé</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>¿Cuándo quieres empezar?</legend>
+          <label class="opt"><input type="radio" name="termen_freelancer" value="luna-aceasta"><span>Este mes</span></label>
+          <label class="opt"><input type="radio" name="termen_freelancer" value="1-3-luni"><span>En 1–3 meses</span></label>
+          <label class="opt"><input type="radio" name="termen_freelancer" value="ma-informez"><span>De momento me estoy informando</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>¿Cómo prefieres que me ponga en contacto contigo?</legend>
+          <label class="opt"><input type="radio" name="canal_freelancer" value="email"><span>Correo electrónico</span></label>
+          <label class="opt"><input type="radio" name="canal_freelancer" value="telefon"><span>Teléfono</span></label>
+        </fieldset>
+        <label class="f phone-field" hidden>Número de teléfono<input type="tel" name="telefon_freelancer" autocomplete="tel" placeholder="+34 ..."></label>
+        <label class="check"><input type="checkbox" name="consimtamant_raspuns_freelancer"><span>Acepto que se ponga en contacto conmigo en relación con mi solicitud, conforme a la <a href="#confidentialitate">política de privacidad</a>. Puedo retirar mi consentimiento en cualquier momento.</span></label>
+        <label class="check"><input type="checkbox" name="consimtamant_newsletter_freelancer"><span>Quiero recibir ocasionalmente ejemplos prácticos y novedades sobre la automatización del trabajo con IA. Puedo darme de baja en cualquier momento.</span></label>
+        <p class="micro">Te respondo normalmente en aproximadamente 24 horas en días laborables. La llamada es breve y para conocernos, sin obligación de continuar.</p>
+      </div>
+
+      <div class="branch" data-branch="companie">
+        <label class="f">Empresa<input type="text" name="firma" autocomplete="organization"></label>
+        <label class="f">Tu cargo en la empresa<input type="text" name="rol" autocomplete="organization-title"></label>
+        <fieldset>
+          <legend>¿Cuántas personas participan en el proceso en cuestión?</legend>
+          <label class="opt"><input type="radio" name="marime_echipa" value="1"><span>1</span></label>
+          <label class="opt"><input type="radio" name="marime_echipa" value="2-5"><span>2–5</span></label>
+          <label class="opt"><input type="radio" name="marime_echipa" value="6-20"><span>6–20</span></label>
+          <label class="opt"><input type="radio" name="marime_echipa" value="peste-20"><span>Más de 20</span></label>
+        </fieldset>
+        <label class="f">¿Qué proceso te gustaría mejorar o automatizar?<textarea name="proces" maxlength="700" placeholder="Describe el proceso, sus pasos, los datos implicados y el resultado deseado."></textarea><span class="help">Máximo 700 caracteres. Bastan dos o tres frases.</span></label>
+        <fieldset>
+          <legend>¿Con qué frecuencia se produce este proceso?</legend>
+          <label class="opt"><input type="radio" name="frecventa" value="zilnic"><span>A diario</span></label>
+          <label class="opt"><input type="radio" name="frecventa" value="saptamanal"><span>Semanalmente</span></label>
+          <label class="opt"><input type="radio" name="frecventa" value="lunar"><span>Mensualmente</span></label>
+          <label class="opt"><input type="radio" name="frecventa" value="ocazional"><span>Ocasionalmente</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>¿Cuándo te gustaría empezar?</legend>
+          <label class="opt"><input type="radio" name="termen_companie" value="luna-aceasta"><span>Este mes</span></label>
+          <label class="opt"><input type="radio" name="termen_companie" value="1-3-luni"><span>En 1–3 meses</span></label>
+          <label class="opt"><input type="radio" name="termen_companie" value="cercetam-optiunile"><span>Estamos estudiando las opciones</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>¿Cuál es tu papel en la decisión?</legend>
+          <label class="opt"><input type="radio" name="rol_decizie" value="decid-eu"><span>Decido yo</span></label>
+          <label class="opt"><input type="radio" name="rol_decizie" value="decid-impreuna"><span>Decido junto con otra persona</span></label>
+          <label class="opt"><input type="radio" name="rol_decizie" value="cercetez-pentru-echipa"><span>Estoy investigando para mi equipo</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>¿Cómo prefieres que me ponga en contacto contigo?</legend>
+          <label class="opt"><input type="radio" name="canal_companie" value="email"><span>Correo electrónico</span></label>
+          <label class="opt"><input type="radio" name="canal_companie" value="telefon"><span>Teléfono</span></label>
+        </fieldset>
+        <label class="f phone-field" hidden>Número de teléfono<input type="tel" name="telefon_companie" autocomplete="tel" placeholder="+34 ..."></label>
+        <label class="check"><input type="checkbox" name="consimtamant_raspuns_companie"><span>Acepto que se ponga en contacto conmigo en relación con mi solicitud, conforme a la <a href="#confidentialitate">política de privacidad</a>. Puedo retirar mi consentimiento en cualquier momento.</span></label>
+        <label class="check"><input type="checkbox" name="consimtamant_newsletter_companie"><span>Quiero recibir ocasionalmente ejemplos prácticos y novedades sobre la automatización de procesos con IA. Puedo darme de baja en cualquier momento.</span></label>
+        <p class="micro">Te respondo normalmente en aproximadamente 24 horas en días laborables. La llamada es breve y gratuita; primero aclaramos el proceso y los datos implicados.</p>
+      </div>
+
+      <div class="hp" aria-hidden="true"><label>No completar<input type="text" name="firma_site" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-main" type="submit" id="send">Elige primero qué te describe mejor</button>
+      <div id="msg" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<section class="about" id="despre">
+  <div class="wrap">
+    <h2>Me llamo Nicu Olah.</h2>
+    <p class="micro" style="margin-top:10px">Especialista en la implementación y gestión de flujos de IA para profesionales y empresas.</p>
+    <div class="rule"></div>
+  </div>
+  <div class="wrap cols" style="margin-top:8px">
+    <div>
+      <img class="portrait" src="nicu-olah.jpg" alt="Nicu Olah, consultor de IA" loading="lazy">
+      <p>Tengo más de 15 años de experiencia en optimización web para motores de búsqueda y desde hace más de 3 años utilizo la inteligencia artificial de forma continua, con resultados concretos, en proyectos personales y en proyectos para otras empresas.</p>
+      <p>Trabajo con profesionales independientes y equipos que conocen su ámbito, pero quieren incorporar la IA a su trabajo real. Construyo la solución adecuada para tu contexto y te guío para que asimiles la teoría necesaria específicamente para tu trabajo, aplicada paso a paso.</p>
+      <p>Creo que la IA ayuda de verdad cuando se utiliza con un objetivo claro, con contexto suficiente y con cuidado por los datos. Por eso no empiezo por la herramienta, sino por la tarea que quieres resolver.</p>
+      <p style="margin-top:24px"><a class="btn btn-line" href="#certificate">Certificaciones y formación profesional <span aria-hidden="true">→</span></a></p>
+      <p class="micro" style="margin-top:12px">Mi formación profesional, con enlaces individuales de verificación para cada certificación.</p>
+    </div>
+    <ul>
+      <li>Más de 3 años de uso continuo de la IA en proyectos personales y para empresas</li>
+      <li>Más de 15 años de experiencia en optimización web para motores de búsqueda</li>
+      <li>Formación en IA con IBM, Microsoft, OpenAI, Anthropic, University of Cincinnati y Hugging Face</li>
+      <li>Formación en emprendimiento</li>
+      <li>Más de 25 cursos de inteligencia artificial completados</li>
+      <li>Consultoría en línea para el mercado de Rumanía y para el mercado internacional</li>
+    </ul>
+  </div>
+</section>
+
+<section id="intrebari">
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <div class="rule"></div>
+    <details><summary>No conozco la IA. ¿Tengo que aprender primero?</summary><p>No por separado ni de forma teórica. Partimos de tu trabajo real y asimilas paso a paso, aplicada directamente durante la implementación, la teoría necesaria específicamente para tu actividad.</p></details>
+    <details><summary>¿La guía de orientación es realmente gratuita?</summary><p>Sí. Es un documento PDF práctico, «¿Dónde puede entrar la IA en tu trabajo?», para profesionales independientes y equipos. Lo recibes después de completar el formulario y confirmar tu dirección de correo electrónico. No te pido el número de teléfono para la guía.</p><p>Si te suscribes por separado al boletín, recibirás periódicamente ejemplos prácticos adicionales. La suscripción al boletín no es obligatoria para recibir el PDF.</p></details>
+    <details><summary>¿Cuánto cuesta la consultoría o la implementación?</summary><p>La primera llamada es breve, gratuita y para conocernos. Si seguimos adelante, en el proceso de evaluación adaptado a tu caso concreto podremos determinar con la mayor precisión posible por dónde y cómo podemos empezar, así como las condiciones económicas de la colaboración, en función de lo que haya que hacer y en un plazo acordado entre ambas partes.</p></details>
+    <details><summary>¿Tengo que saber ya qué herramienta de IA quiero?</summary><p>No. Partimos de tu tarea, no de un producto. Elegimos la herramienta después de entender el proceso, los datos y el presupuesto.</p></details>
+    <details><summary>¿Qué ocurre con mis datos?</summary><p>Los datos del formulario se utilizan para responderte y, solo si das tu consentimiento por separado, para enviarte correos formativos o de marketing. No los vendo ni los cedo a otras personas, salvo los servicios técnicos necesarios para el funcionamiento de la web y el envío de correos. Puedes solicitar el acceso a tus datos, su rectificación o su supresión, y retirar tu consentimiento en cualquier momento.</p></details>
+    <details><summary>¿Los datos de mi empresa llegarán a herramientas de IA?</summary><p>Solo en las condiciones que definamos juntos. Antes de la implementación hablamos de qué datos pueden utilizarse, qué datos deben excluirse o anonimizarse, quién tiene acceso y dónde es obligatoria la aprobación humana.</p></details>
+    <details><summary>¿Prometes que ahorraré un determinado número de horas?</summary><p>No prometo cifras antes de ver cómo trabajas. Definimos juntos un objetivo medible para el piloto y lo comprobamos al final. Si la automatización no tiene sentido, te lo diré antes de que inviertas en ella.</p></details>
+    <details><summary>¿En cuánto tiempo me respondes?</summary><p>Para las solicitudes de consultoría, me pongo en contacto contigo normalmente en aproximadamente 24 horas en días laborables, en función de la cualificación. Para la guía gratuita, el correo de confirmación y el PDF se envían automáticamente tras confirmar la dirección.</p></details>
+  </div>
+</section>
+
+<section class="cert-section" id="certificate" aria-labelledby="certificate-title">
+<div class="cert-hero">
+    <div class="cert-wrap">
+      <p class="cert-eyebrow">Formación acreditada</p>
+      <h2 id="certificate-title">Certificaciones y formación</h2>
+      <div class="cert-rule" aria-hidden="true"></div>
+      <p class="cert-lead">Mi formación en inteligencia artificial, agentes de IA, Python e implementación práctica en empresas. Los títulos se muestran en inglés y cada certificación tiene su enlace de verificación.</p>
+      <ul class="cert-summary">
+        <li>28 certificaciones</li>
+        <li>8 entidades certificadoras</li>
+        <li>Enlaces individuales de verificación</li>
+      </ul>
+    </div>
+  </div>
+
+  <nav class="cert-jump" aria-labelledby="certificate-cuprins">
+    <div class="cert-wrap">
+      <h3 id="certificate-cuprins">Entidades certificadoras</h3>
+      <ul>
+        <li><a href="#certificate-anthropic">Anthropic <span>(11)</span></a></li>
+        <li><a href="#certificate-microsoft">Microsoft <span>(6)</span></a></li>
+        <li><a href="#certificate-openai">OpenAI <span>(3)</span></a></li>
+        <li><a href="#certificate-ibm">IBM <span>(3)</span></a></li>
+        <li><a href="#certificate-ibm-skillsbuild">IBM SkillsBuild <span>(1)</span></a></li>
+        <li><a href="#certificate-project-management-institute">Project Management Institute <span>(1)</span></a></li>
+        <li><a href="#certificate-university-of-cincinnati">University of Cincinnati <span>(2)</span></a></li>
+        <li><a href="#certificate-hugging-face">Hugging Face <span>(1)</span></a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="cert-wrap">
+      <section class="cert-group" id="certificate-anthropic" aria-labelledby="certificate-anthropic-title">
+        <div class="cert-group-head">
+          <h3 id="certificate-anthropic-title">Anthropic</h3>
+          <p>11 certificaciones</p>
+        </div>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: AI Fluency: Framework &amp; Foundations</h4>
+              <p class="cert-meta">Anthropic · agosto de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/f2205bacb583abfe7d673e187fe1c973" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Claude Academy: AI Fluency: Framework &amp; Foundations (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: Claude 101</h4>
+              <p class="cert-meta">Anthropic · agosto de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/1db8790759e183b87d365fc6579006e4" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Claude Academy: Claude 101 (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: AI Capabilities and Limitations</h4>
+              <p class="cert-meta">Anthropic · agosto de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/f482e5609eb2a74f9fe39d26a0067cee" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Claude Academy: AI Capabilities and Limitations (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: AI Fluency for Builders</h4>
+              <p class="cert-meta">Anthropic · agosto de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/85130a2048ab8f9740e128e30295a5c7" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Claude Academy: AI Fluency for Builders (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>AI Fluency for Small Businesses | Claude Academy</h4>
+              <p class="cert-meta">Anthropic · septiembre de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/e355c1bef237183094c303f5ab40defa" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado AI Fluency for Small Businesses | Claude Academy (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: AI Fluency for Creative Work</h4>
+              <p class="cert-meta">Anthropic · septiembre de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/2d0b731e73fa3e296436e0702bbe01bd" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Claude Academy: AI Fluency for Creative Work (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: AI Fluency for Nonprofits</h4>
+              <p class="cert-meta">Anthropic · septiembre de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/0ae90a470df1a6314d91b359fcdb0a05" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Claude Academy: AI Fluency for Nonprofits (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: Deploying Claude Enterprise with Confidence: The five decisions that shape your rollout</h4>
+              <p class="cert-meta">Anthropic · septiembre de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/404ea56acc3e3cf90a9c4cbb86da34ca" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Claude Academy: Deploying Claude Enterprise with Confidence: The five decisions that shape your rollout (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: AI Fluency for educators</h4>
+              <p class="cert-meta">Anthropic · septiembre de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/1cdfeb956e7cb2126577b523e86da4c1" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Claude Academy: AI Fluency for educators (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: Teaching AI Fluency</h4>
+              <p class="cert-meta">Anthropic · septiembre de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/56feee6b05756c677a38472fd8b2f680" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Claude Academy: Teaching AI Fluency (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Claude Academy: AI Fluency for students</h4>
+              <p class="cert-meta">Anthropic · septiembre de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://academy.claude.com/verify/f5b909566b98b1aabad27ddbd1fd30f7" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Claude Academy: AI Fluency for students (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+      <section class="cert-group" id="certificate-microsoft" aria-labelledby="certificate-microsoft-title">
+        <div class="cert-group-head">
+          <h3 id="certificate-microsoft-title">Microsoft</h3>
+          <p>6 certificaciones</p>
+        </div>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div>
+              <h4>AI Fluency</h4>
+              <p class="cert-meta">Microsoft · julio de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://learn.microsoft.com/api/achievements/share/en-us/NicolaeIoanOlah/FEBBSP5X?sharingId=74EA010776755DCC" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado AI Fluency (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Introduction to Building AI Agents</h4>
+              <p class="cert-meta">Microsoft · julio de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://learn.microsoft.com/api/achievements/share/en-us/NicolaeIoanOlah/D3NAXVEJ?sharingId=74EA010776755DCC" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Introduction to Building AI Agents (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Introduction to Cloud Infrastructure: Describe cloud concepts</h4>
+              <p class="cert-meta">Microsoft · julio de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://learn.microsoft.com/api/achievements/share/en-us/NicolaeIoanOlah/QL923W8E" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Introduction to Cloud Infrastructure: Describe cloud concepts (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Build an Early-Stage Startup</h4>
+              <p class="cert-meta">Microsoft · julio de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://learn.microsoft.com/api/achievements/share/en-us/NicolaeIoanOlah/NQBRAVYF" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Build an Early-Stage Startup (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Introduction To Cloud Infrastructure: Describe Azure Architecture And Services</h4>
+              <p class="cert-meta">Microsoft · julio de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://learn.microsoft.com/api/achievements/share/en-us/NicolaeIoanOlah/2TG2KAWV" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Introduction To Cloud Infrastructure: Describe Azure Architecture And Services (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Work smarter with AI</h4>
+              <p class="cert-meta">Microsoft · agosto de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://learn.microsoft.com/api/achievements/share/en-us/NicolaeIoanOlah/2T36SUUV" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Work smarter with AI (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+      <section class="cert-group" id="certificate-openai" aria-labelledby="certificate-openai-title">
+        <div class="cert-group-head">
+          <h3 id="certificate-openai-title">OpenAI</h3>
+          <p>3 certificaciones</p>
+        </div>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div>
+              <h4>AI Foundations</h4>
+              <p class="cert-meta">OpenAI · septiembre de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://oaiacademy.credential.net/e876f0fb-cb8f-4d38-bfda-9e40c6ce529f" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado AI Foundations (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Applied AI Foundations</h4>
+              <p class="cert-meta">OpenAI · septiembre de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://oaiacademy.credential.net/afd091c8-fff8-41a5-a2e0-a3280797b973" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Applied AI Foundations (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>AI Leadership</h4>
+              <p class="cert-meta">OpenAI · septiembre de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://oaiacademy.credential.net/e4e71634-e9bf-42d4-ae4b-c7bf8df81877" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado AI Leadership (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+      <section class="cert-group" id="certificate-ibm" aria-labelledby="certificate-ibm-title">
+        <div class="cert-group-head">
+          <h3 id="certificate-ibm-title">IBM</h3>
+          <p>3 certificaciones</p>
+        </div>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div>
+              <h4>Exploring Quantum Computing</h4>
+              <p class="cert-meta">IBM · agosto de 2026</p>
+            </div>
+            <span class="cert-no-link">Enlace de verificación no completado en LinkedIn</span>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Craft Precise Prompts for AI Models</h4>
+              <p class="cert-meta">IBM · septiembre de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://www.credly.com/badges/ef45b37b-e29b-47b0-b5e8-19fc0cf3a092/linked_in_profile" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Craft Precise Prompts for AI Models (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Make Agentic AI Work for You</h4>
+              <p class="cert-meta">IBM · septiembre de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://www.credly.com/badges/90211c2c-22d6-459f-bf98-7d21fc331a99/linked_in_profile" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Make Agentic AI Work for You (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+      <section class="cert-group" id="certificate-ibm-skillsbuild" aria-labelledby="certificate-ibm-skillsbuild-title">
+        <div class="cert-group-head">
+          <h3 id="certificate-ibm-skillsbuild-title">IBM SkillsBuild</h3>
+          <p>1 certificación</p>
+        </div>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div>
+              <h4>Enterprise Design Thinking Practitioner</h4>
+              <p class="cert-meta">IBM SkillsBuild · septiembre de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://www.credly.com/badges/95a5d64e-c48c-4235-aa58-984185483553/public_url" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Enterprise Design Thinking Practitioner (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+      <section class="cert-group" id="certificate-project-management-institute" aria-labelledby="certificate-project-management-institute-title">
+        <div class="cert-group-head">
+          <h3 id="certificate-project-management-institute-title">Project Management Institute</h3>
+          <p>1 certificación</p>
+        </div>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div>
+              <h4>Generative AI Overview for Project Managers</h4>
+              <p class="cert-meta">Project Management Institute · septiembre de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://www.credly.com/badges/ceeca6ee-1aa7-475b-92e9-2613e5e4ab6a/public_url" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Generative AI Overview for Project Managers (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+      <section class="cert-group" id="certificate-university-of-cincinnati" aria-labelledby="certificate-university-of-cincinnati-title">
+        <div class="cert-group-head">
+          <h3 id="certificate-university-of-cincinnati-title">University of Cincinnati</h3>
+          <p>2 certificaciones</p>
+        </div>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div>
+              <h4>Foundations of Pyton <span class="cert-sic">[título reproducido exactamente, como en LinkedIn]</span></h4>
+              <p class="cert-meta">University of Cincinnati · octubre de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://www.credly.com/badges/6a8a92a5-2081-4d42-8f4f-529d16b34bb3/linked_in_profile" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Foundations of Pyton (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+          <li class="cert-item">
+            <div>
+              <h4>Foundations of Python 2: Working with Data</h4>
+              <p class="cert-meta">University of Cincinnati · noviembre de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://www.credly.com/badges/c689026b-2bbb-4aef-b6e9-b9e66e216f90/linked_in_profile" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado Foundations of Python 2: Working with Data (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+      <section class="cert-group" id="certificate-hugging-face" aria-labelledby="certificate-hugging-face-title">
+        <div class="cert-group-head">
+          <h3 id="certificate-hugging-face-title">Hugging Face</h3>
+          <p>1 certificación</p>
+        </div>
+        <ul class="cert-list">
+          <li class="cert-item">
+            <div>
+              <h4>AI Agents Fundamentals</h4>
+              <p class="cert-meta">Hugging Face · noviembre de 2026</p>
+            </div>
+            <a class="cert-verify" href="https://huggingface.co/datasets/agents-course/certificates/resolve/main/certificates/NicolaeOlah/2026-11-21.png" target="_blank" rel="noopener noreferrer" aria-label="Verificar el certificado AI Agents Fundamentals (se abre en una pestaña nueva)">Verificar el certificado <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </section>
+
+    <section class="cert-course" aria-labelledby="certificate-curs-google">
+      <p class="cert-course-label">Curso realizado · sin certificado</p>
+      <h3 id="certificate-curs-google">Google Python Class</h3>
+      <p style="margin-top:14px">He realizado el curso de Python ofrecido por Google. Lo incluyo por separado, como formación realizada, no como certificación: en su formato público de estudio individual, el curso no emite un certificado formal.</p>
+      <p><a class="cert-btn" href="https://developers.google.com/edu/python/introduction" target="_blank" rel="noopener noreferrer">Ver el curso Google Python Class <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <p class="cert-note">La lista se verificó en el perfil de LinkedIn en diciembre de 2026. Las fechas mostradas son el mes y el año indicados en el perfil para cada certificación. El perfil completo está disponible en <a href="https://www.linkedin.com/in/nicolaeolah/" target="_blank" rel="noopener noreferrer">linkedin.com/in/nicolaeolah</a>.</p>
+  </div>
+</section>
+<section id="confidentialitate">
+  <div class="wrap">
+    <h2>Política de privacidad</h2>
+    <p>Responsable del tratamiento: <strong>NICU OLAH - Soluciones de IA</strong>. Contacto para preguntas sobre datos personales: <a href="mailto:olahnicu@gmail.com">olahnicu@gmail.com</a>.</p>
+    <p>Los datos completados en el formulario se utilizan para enviar la guía en PDF o responder a la solicitud de consultoría, según el caso. El consentimiento para el boletín es independiente y opcional; denegarlo o retirarlo no impide recibir la guía ni anula una solicitud de consultoría en curso.</p>
+    <p>Los datos no se venden. Pueden ser tratados por los servicios técnicos necesarios para alojar la web, enviar correos y gestionar las solicitudes. Puedes solicitar el acceso a tus datos, su rectificación o su supresión, y retirar tu consentimiento en cualquier momento escribiendo a la dirección anterior.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>NICU OLAH - Soluciones de IA</strong><br>Consultoría práctica para implementar la inteligencia artificial en flujos de trabajo.</div>
+    <div><a href="mailto:olahnicu@gmail.com">olahnicu@gmail.com</a><br><a href="tel:+40756500777">+40 756 500 777</a></div>
+    <nav aria-label="Enlaces del pie de página">
+      <a href="#despre">Sobre mí</a>
+      <a href="#certificate">Certificaciones y formación</a>
+      <a href="#intrebari">Preguntas frecuentes</a>
+      <a href="#confidentialitate">Política de privacidad</a>
+      <a href="#contact">Contacto</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* ================= CONFIGURACIÓN =================
+   El endpoint permanece vacío hasta que se elija y configure la plataforma.
+   Recomendación: Brevo. Alternativa más sencilla: MailerLite.
+   No introduzcas claves API privadas en este archivo público; el endpoint debe ser
+   una dirección pública de formulario o un backend/serverless que conserve el secreto.
+
+   Automatizaciones que configurar en la plataforma, con los textos ya preparados:
+   - Guía: G0 confirmación de la dirección (doble opt-in) -> G1 envío del PDF.
+   - Boletín solo con consentimiento independiente: N1 día 2, N2 día 5, N3 día 9, N4 día 14.
+   - Profesional independiente: F0 confirmación + notificación interna con la puntuación; F1/F2 solo sin respuesta
+     y sin gestión personal.
+   - Empresa: C0 confirmación + notificación interna con la puntuación; C1/C2 con las mismas reglas.
+   - Detener el seguimiento ante una respuesta, una llamada programada, una gestión personal,
+     la retirada del consentimiento o el cierre del lead.
+   - Pipeline: Nuevo -> Cualificado -> Contactado personalmente -> Llamada realizada ->
+     Precio/propuesta enviada -> Cliente.
+================================================ */
+const CONFIG = {
+  nume: "NICU OLAH - Soluciones de IA",
+  email: "olahnicu@gmail.com",
+  telefon: "+40 756 500 777",
+  endpoint: "",
+  pdfUrl: "ghid-orientare-unde-poate-intra-ai-in-munca-ta.pdf",
+  formVersion: "2026-12-14-v2",
+  consentTexts: {
+    raspuns: "Acepto que se ponga en contacto conmigo en relación con mi solicitud, conforme a la política de privacidad. Puedo retirar mi consentimiento en cualquier momento.",
+    newsletterGhid: "Quiero recibir periódicamente el boletín con información y ejemplos prácticos sobre el uso de la IA. Puedo darme de baja en cualquier momento.",
+    newsletterFreelancer: "Quiero recibir ocasionalmente ejemplos prácticos y novedades sobre la automatización del trabajo con IA. Puedo darme de baja en cualquier momento.",
+    newsletterCompanie: "Quiero recibir ocasionalmente ejemplos prácticos y novedades sobre la automatización de procesos con IA. Puedo darme de baja en cualquier momento."
+  }
+};
+
+const form = document.getElementById("form");
+const msg = document.getElementById("msg");
+const send = document.getElementById("send");
+const nameLabel = document.getElementById("name-label");
+const emailLabel = document.getElementById("email-label");
+let submitting = false;
+
+const buttonText = {
+  ghid: "Envíame la guía de orientación",
+  freelancer: "Solicita tu llamada inicial gratuita",
+  companie: "Solicita tu llamada inicial gratuita"
+};
+const successText = {
+  ghid: ["Revisa tu correo electrónico", "Te he enviado un mensaje de confirmación. Pulsa el enlace del correo para recibir la guía de orientación en formato PDF. Si no lo encuentras en unos minutos, revisa también la carpeta de spam o de promociones."],
+  freelancer: ["Tu solicitud me ha llegado", "Gracias. Leeré tus respuestas y te responderé normalmente en aproximadamente 24 horas en días laborables. Si tiene sentido seguir adelante, evaluaremos juntos por dónde y cómo podemos empezar y las condiciones económicas de la colaboración, en función de lo que haya que hacer."],
+  companie: ["Tu solicitud me ha llegado", "Gracias. Analizaré el proceso descrito y te responderé normalmente en aproximadamente 24 horas en días laborables, con los siguientes pasos o con las preguntas necesarias para una llamada útil."]
+};
+
+function selected(name) {
+  const el = form.querySelector(`input[name="${name}"]:checked`);
+  return el ? el.value : "";
+}
+function value(name) {
+  const el = form.elements[name];
+  return el ? String(el.value || "").trim() : "";
+}
+function checked(name) {
+  const el = form.elements[name];
+  return Boolean(el && el.checked);
+}
+function show(type, title, text) {
+  msg.className = type;
+  msg.innerHTML = "";
+  const strong = document.createElement("strong");
+  strong.textContent = title;
+  msg.append(strong, document.createElement("br"), document.createTextNode(text));
+  msg.scrollIntoView({block: "nearest"});
+}
+function setSegment(segment) {
+  document.querySelectorAll("[data-branch]").forEach(branch => {
+    branch.classList.toggle("active", branch.dataset.branch === segment);
+  });
+  nameLabel.textContent = segment === "companie" ? "Nombre y apellidos" : "Nombre";
+  emailLabel.textContent = segment === "companie" ? "Correo electrónico laboral" : "Dirección de correo electrónico";
+  send.textContent = buttonText[segment] || "Elige primero qué te describe mejor";
+  updatePhoneVisibility();
+}
+function updatePhoneVisibility() {
+  const segment = selected("segment");
+  document.querySelectorAll(".phone-field").forEach(field => { field.hidden = true; });
+  if (segment === "freelancer" && selected("canal_freelancer") === "telefon") {
+    form.querySelector('[data-branch="freelancer"] .phone-field').hidden = false;
+  }
+  if (segment === "companie" && selected("canal_companie") === "telefon") {
+    form.querySelector('[data-branch="companie"] .phone-field').hidden = false;
+  }
+}
+document.querySelectorAll('input[name="segment"]').forEach(radio => {
+  radio.addEventListener("change", () => setSegment(radio.value));
+});
+document.querySelectorAll("[data-pick]").forEach(link => {
+  link.addEventListener("click", () => {
+    const radio = form.querySelector(`input[name="segment"][value="${link.dataset.pick}"]`);
+    if (radio) { radio.checked = true; setSegment(radio.value); }
+  });
+});
+form.addEventListener("change", event => {
+  if (event.target.name === "canal_freelancer" || event.target.name === "canal_companie") updatePhoneVisibility();
+});
+
+function descriptionPoints(text, max) {
+  const clean = text.trim();
+  if (!clean) return 0;
+  const words = clean.split(/\s+/).filter(Boolean).length;
+  if (clean.length >= 180 && words >= 28) return max;
+  if (clean.length >= 110 && words >= 18) return Math.round(max * .8);
+  if (clean.length >= 65 && words >= 11) return Math.round(max * .6);
+  if (clean.length >= 35 && words >= 6) return Math.round(max * .4);
+  return Math.round(max * .2);
+}
+function scoreFreelancer(data) {
+  const timePoints = {"peste-10-ore":30,"5-10-ore":25,"2-5-ore":15,"sub-2-ore":5,"nu-stiu-inca":8};
+  const termPoints = {"luna-aceasta":25,"1-3-luni":15,"ma-informez":5};
+  const complete = data.domeniu && data.sarcina_proces && data.canal_preferat &&
+    (data.canal_preferat !== "telefon" || data.telefon);
+  return Math.min(100,
+    descriptionPoints(data.sarcina_proces, 25) +
+    (timePoints[data.timp_saptamanal] || 0) +
+    (termPoints[data.termen] || 0) +
+    (complete ? 20 : 8)
+  );
+}
+function scoreCompany(data) {
+  const frequencyPoints = {zilnic:20,saptamanal:15,lunar:8,ocazional:3};
+  const teamPoints = {"peste-20":15,"6-20":12,"2-5":8,"1":4};
+  const termPoints = {"luna-aceasta":20,"1-3-luni":12,"cercetam-optiunile":5};
+  const decisionPoints = {"decid-eu":20,"decid-impreuna":14,"cercetez-pentru-echipa":6};
+  return Math.min(100,
+    descriptionPoints(data.sarcina_proces, 25) +
+    (frequencyPoints[data.frecventa] || 0) +
+    (teamPoints[data.marime_echipa] || 0) +
+    (termPoints[data.termen] || 0) +
+    (decisionPoints[data.rol_decizie] || 0)
+  );
+}
+function category(score) {
+  if (score === null) return null;
+  if (score >= 70) return "cald";
+  if (score >= 40) return "in-dezvoltare";
+  return "nurturing";
+}
+function sourceData() {
+  const params = new URLSearchParams(location.search);
+  return {
+    pagina: location.href,
+    referrer: document.referrer || "",
+    utm_source: params.get("utm_source") || "",
+    utm_medium: params.get("utm_medium") || "",
+    utm_campaign: params.get("utm_campaign") || "",
+    utm_term: params.get("utm_term") || "",
+    utm_content: params.get("utm_content") || ""
+  };
+}
+function validEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
+function validPhone(phone) { return phone.replace(/\D/g, "").length >= 9; }
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+  if (submitting) return;
+  if (value("firma_site")) return;
+
+  const segment = selected("segment");
+  const nume = value("nume");
+  const email = value("email");
+  if (!segment) return show("err", "Elige la situación", "Elige qué te describe mejor.");
+  if (!nume) return show("err", "Completa el nombre", segment === "companie" ? "Completa tu nombre y apellidos." : "Completa tu nombre.");
+  if (!email) return show("err", "Completa la dirección de correo electrónico", "Completa la dirección de correo electrónico.");
+  if (!validEmail(email)) return show("err", "Revisa la dirección de correo electrónico", "Revisa la dirección de correo electrónico. Parece que falta algo.");
+
+  const now = new Date().toISOString();
+  const data = {
+    segment,
+    nume,
+    prenume: nume.split(/\s+/)[0],
+    email,
+    telefon: "",
+    domeniu_sau_firma: "",
+    rol: "",
+    sarcina_proces: "",
+    timp_saptamanal: "",
+    frecventa: "",
+    marime_echipa: "",
+    termen: "",
+    rol_decizie: "",
+    canal_preferat: "",
+    utilizare_ai: "",
+    scor: null,
+    categorie: null,
+    stadiu: segment === "ghid" ? "Ghid cerut" : "Nou",
+    consimtamant_raspuns: false,
+    consimtamant_raspuns_data: null,
+    consimtamant_raspuns_text: "",
+    consimtamant_newsletter: false,
+    consimtamant_newsletter_data: null,
+    consimtamant_newsletter_text: "",
+    versiune_formular: CONFIG.formVersion,
+    pdf_url: CONFIG.pdfUrl,
+    trimis_la: now,
+    ...sourceData()
+  };
+
+  if (segment === "ghid") {
+    data.utilizare_ai = value("utilizare_ai");
+    data.consimtamant_newsletter = checked("consimtamant_newsletter");
+    if (data.consimtamant_newsletter) {
+      data.consimtamant_newsletter_data = now;
+      data.consimtamant_newsletter_text = CONFIG.consentTexts.newsletterGhid;
+    }
+    data.taguri = ["segment:ghid-orientare", "ghid-pdf:cerut"];
+    if (data.consimtamant_newsletter) data.taguri.push("newsletter:abonat");
+  }
+
+  if (segment === "freelancer") {
+    data.domeniu_sau_firma = value("domeniu");
+    data.sarcina_proces = value("sarcina");
+    data.timp_saptamanal = selected("timp_saptamanal");
+    data.termen = selected("termen_freelancer");
+    data.canal_preferat = selected("canal_freelancer");
+    data.telefon = data.canal_preferat === "telefon" ? value("telefon_freelancer") : "";
+    data.consimtamant_raspuns = checked("consimtamant_raspuns_freelancer");
+    data.consimtamant_newsletter = checked("consimtamant_newsletter_freelancer");
+
+    if (!data.domeniu_sau_firma) return show("err", "Completa el ámbito", "Completa tu ámbito de actividad.");
+    if (!data.sarcina_proces) return show("err", "Describe la tarea", "Describe brevemente la tarea o el proceso. Bastan dos o tres frases.");
+    if (!data.timp_saptamanal) return show("err", "Elige el tiempo que te consume", "Elige cuánto tiempo te consume la tarea a la semana.");
+    if (!data.termen) return show("err", "Elige el plazo", "Elige cuándo quieres empezar.");
+    if (!data.canal_preferat) return show("err", "Elige el canal de contacto", "Elige cómo prefieres que me ponga en contacto contigo.");
+    if (data.canal_preferat === "telefon" && !data.telefon) return show("err", "Completa el teléfono", "Completa el número de teléfono o elige el contacto por correo electrónico.");
+    if (data.telefon && !validPhone(data.telefon)) return show("err", "Revisa el teléfono", "Revisa el número de teléfono, incluido el prefijo del país si estás fuera de Rumanía.");
+    if (!data.consimtamant_raspuns) return show("err", "Marca tu consentimiento", "Marca tu consentimiento para que pueda ponerme en contacto contigo en relación con tu solicitud.");
+
+    data.consimtamant_raspuns_data = now;
+    data.consimtamant_raspuns_text = CONFIG.consentTexts.raspuns;
+    if (data.consimtamant_newsletter) {
+      data.consimtamant_newsletter_data = now;
+      data.consimtamant_newsletter_text = CONFIG.consentTexts.newsletterFreelancer;
+    }
+    data.scor = scoreFreelancer(data);
+    data.categorie = category(data.scor);
+    data.taguri = ["segment:freelancer", "consultanta:cerere-noua", `calificare:${data.categorie}`];
+    if (data.consimtamant_newsletter) data.taguri.push("newsletter:abonat");
+  }
+
+  if (segment === "companie") {
+    data.domeniu_sau_firma = value("firma");
+    data.rol = value("rol");
+    data.marime_echipa = selected("marime_echipa");
+    data.sarcina_proces = value("proces");
+    data.frecventa = selected("frecventa");
+    data.termen = selected("termen_companie");
+    data.rol_decizie = selected("rol_decizie");
+    data.canal_preferat = selected("canal_companie");
+    data.telefon = data.canal_preferat === "telefon" ? value("telefon_companie") : "";
+    data.consimtamant_raspuns = checked("consimtamant_raspuns_companie");
+    data.consimtamant_newsletter = checked("consimtamant_newsletter_companie");
+
+    if (!data.domeniu_sau_firma) return show("err", "Completa la empresa", "Completa el nombre de la empresa.");
+    if (!data.rol) return show("err", "Completa el cargo", "Completa tu cargo en la empresa.");
+    if (!data.marime_echipa) return show("err", "Elige el tamaño del equipo", "Elige cuántas personas participan en el proceso en cuestión.");
+    if (!data.sarcina_proces) return show("err", "Describe el proceso", "Describe brevemente la tarea o el proceso. Bastan dos o tres frases.");
+    if (!data.frecventa) return show("err", "Elige la frecuencia", "Elige con qué frecuencia se produce este proceso.");
+    if (!data.termen) return show("err", "Elige el plazo", "Elige cuándo te gustaría empezar.");
+    if (!data.rol_decizie) return show("err", "Elige tu papel en la decisión", "Elige cuál es tu papel en la decisión.");
+    if (!data.canal_preferat) return show("err", "Elige el canal de contacto", "Elige cómo prefieres que me ponga en contacto contigo.");
+    if (data.canal_preferat === "telefon" && !data.telefon) return show("err", "Completa el teléfono", "Completa el número de teléfono o elige el contacto por correo electrónico.");
+    if (data.telefon && !validPhone(data.telefon)) return show("err", "Revisa el teléfono", "Revisa el número de teléfono, incluido el prefijo del país si estás fuera de Rumanía.");
+    if (!data.consimtamant_raspuns) return show("err", "Marca tu consentimiento", "Marca tu consentimiento para que pueda ponerme en contacto contigo en relación con tu solicitud.");
+
+    data.consimtamant_raspuns_data = now;
+    data.consimtamant_raspuns_text = CONFIG.consentTexts.raspuns;
+    if (data.consimtamant_newsletter) {
+      data.consimtamant_newsletter_data = now;
+      data.consimtamant_newsletter_text = CONFIG.consentTexts.newsletterCompanie;
+    }
+    data.scor = scoreCompany(data);
+    data.categorie = category(data.scor);
+    data.taguri = ["segment:companie", "consultanta:cerere-noua", `calificare:${data.categorie}`];
+    if (data.consimtamant_newsletter) data.taguri.push("newsletter:abonat");
+  }
+
+  if (!CONFIG.endpoint) {
+    console.log("Datos del formulario (prueba, no se ha enviado nada):", data);
+    return show("ok", "Prueba: el formulario funciona", "Los datos, la puntuación, los consentimientos y la fuente se han preparado correctamente, pero el formulario aún no está conectado a Brevo o MailerLite. No se ha enviado nada.");
+  }
+
+  submitting = true;
+  send.disabled = true;
+  const originalText = send.textContent;
+  send.textContent = "Enviando...";
+  try {
+    const response = await fetch(CONFIG.endpoint, {
+      method: "POST",
+      headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify(data)
+    });
+    if (!response.ok) throw new Error(String(response.status));
+    form.reset();
+    setSegment("");
+    show("ok", successText[segment][0], successText[segment][1]);
+  } catch (error) {
+    show("err", "No se ha podido enviar la solicitud", `Inténtalo de nuevo o escríbeme directamente por correo electrónico a ${CONFIG.email}.`);
+  } finally {
+    submitting = false;
+    send.disabled = false;
+    if (selected("segment")) send.textContent = originalText;
+  }
+});
+</script>
+</body>
+</html>
