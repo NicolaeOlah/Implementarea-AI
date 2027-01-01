@@ -1,9 +1,9 @@
 {
-  "redirects": [
+  "routes": [
     {
-      "source": "/:path*",
-      "destination": "https://nicuolah.com/:path*",
-      "permanent": true
+      "src": "/(.*)",
+      "status": 308,
+      "headers": { "Location": "https://nicuolah.com/$1" }
     }
   ]
 }
