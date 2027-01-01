@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://nicuolah.com/:path*",
+      "permanent": true
+    }
+  ]
+}
