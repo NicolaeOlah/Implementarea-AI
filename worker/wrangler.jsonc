@@ -1,0 +1,9 @@
+{
+  "name": "nicuolah-contact",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "nicuolah.com/api/contact", "zone_name": "nicuolah.com" }],
+  "send_email": [{ "name": "EMAIL", "remote": true }],
+  "observability": { "enabled": true }
+}
